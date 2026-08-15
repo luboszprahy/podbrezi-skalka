@@ -1,0 +1,101 @@
+/* Kontrola konzistence webu. Spouštět z kořene projektu: node src/check_site.js */
+const fs = require('fs');
+const path = require('path');
+
+const DEPLOY = path.join(__dirname, '..', 'deploy');
+let chyb = 0;
+
+const ok = (t) => console.log(`  OK   ${t}`);
+const err = (t) => { console.log(`  CHYBA ${t}`); chyb++; };
+const zkus = (podminka, t) => (podminka ? ok(t) : err(t));
+
+function cti(rel) {
+  const p = path.join(DEPLOY, rel);
+  if (!fs.existsSync(p)) { err(`chybí soubor ${rel}`); return null; }
+  return fs.readFileSync(p, 'utf8');
+}
+
+console.log('\n== Soubory ==');
+const html = cti('index.html');
+const css = cti('styles.css');
+const js = cti('app.js');
+['index.html', 'styles.css', 'app.js'].forEach((f) =>
+  zkus(fs.existsSync(path.join(DEPLOY, f)), `${f} existuje`));
+
+console.log('\n== Data ==');
+const geo = {};
+for (const jm of ['budovy', 'cesty', 'vodni_toky', 'plochy', 'adresy', 'hranice']) {
+  const raw = cti(`data/${jm}.geojson`);
+  if (!raw) continue;
+  try {
+    geo[jm] = JSON.parse(raw);
+    const n = geo[jm].features ? geo[jm].features.length : 1;
+    ok(`${jm}.geojson — validní JSON, ${n} prvků`);
+  } catch (e) { err(`${jm}.geojson není validní JSON: ${e.message}`); }
+}
+
+zkus(geo.budovy && geo.budovy.features.length >= 390,
+  `budov ≥ 390 (je ${geo.budovy ? geo.budovy.features.length : '?'})`);
+const sCp = geo.budovy ? geo.budovy.features.filter((f) => f.properties.cp).length : 0;
+const volne = geo.adresy ? geo.adresy.features.length : 0;
+zkus(sCp + volne >= 265, `adres celkem ≥ 265 (je ${sCp} v půdorysech + ${volne} bodů)`);
+
+let mista = null;
+const rawMista = cti('data/mista.json');
+if (rawMista) {
+  try { mista = JSON.parse(rawMista); ok('mista.json — validní JSON'); }
+  catch (e) { err(`mista.json není validní JSON: ${e.message}`); }
+}
+
+if (mista) {
+  console.log('\n== Obsah míst ==');
+  const m = mista.mista;
+  zkus(m.length >= 20, `ověřených míst ≥ 20 (je ${m.length})`);
+  zkus(m.every((x) => x.zdroje && x.zdroje.length), 'každé místo má alespoň jeden zdroj');
+  zkus(m.every((x) => x.popis && x.popis.length), 'každé místo má popis');
+  zkus(m.every((x) => mista.kategorie[x.kategorie]), 'každé místo má kategorii z číselníku');
+  zkus(new Set(m.map((x) => x.id)).size === m.length, 'id míst jsou unikátní');
+  const mimo = m.filter((x) => {
+    const [la, lo] = x.souradnice;
+    return !(la > 50.24 && la < 50.29 && lo > 16.17 && lo < 16.26);
+  });
+  zkus(mimo.length === 0, `souřadnice v rozsahu obce (mimo: ${mimo.map((x) => x.id).join(', ') || 'žádné'})`);
+  zkus(m.filter((x) => x.osada === 'Skalka').length >= 6,
+    `míst na Skalce ≥ 6 (je ${m.filter((x) => x.osada === 'Skalka').length})`);
+
+  // čísla popisná u míst musí existovat v OSM datech
+  if (geo.budovy && geo.adresy) {
+    const znamaCp = new Set([
+      ...geo.budovy.features.filter((f) => f.properties.cp).map((f) => f.properties.cp),
+      ...geo.adresy.features.map((f) => f.properties.cp),
+    ]);
+    const chybne = m.filter((x) => x.cp && !znamaCp.has(x.cp)).map((x) => `${x.id} (čp. ${x.cp})`);
+    zkus(chybne.length === 0, `čp. u míst existují v OSM datech (${chybne.join(', ') || 'vše sedí'})`);
+  }
+}
+
+console.log('\n== Kotvy navigace ==');
+if (html) {
+  const idcka = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((x) => x[1]));
+  const kotvy = [...html.matchAll(/href="#([^"]+)"/g)].map((x) => x[1]);
+  const rozbite = kotvy.filter((k) => k && !idcka.has(k));
+  zkus(rozbite.length === 0, `všechny kotvy míří na existující id (rozbité: ${rozbite.join(', ') || 'žádné'})`);
+
+  // id, na která sahá app.js, musí být v HTML
+  const zJs = [...(js || '').matchAll(/\bel\('([^']+)'\)/g)].map((x) => x[1]);
+  const chybejici = [...new Set(zJs)].filter((i) => !idcka.has(i));
+  zkus(chybejici.length === 0, `id používaná v app.js existují v HTML (chybí: ${chybejici.join(', ') || 'nic'})`);
+}
+
+console.log('\n== Styly ==');
+if (css && html) {
+  const tridyHtml = new Set([...html.matchAll(/class="([^"]+)"/g)]
+    .flatMap((x) => x[1].split(/\s+/)).filter(Boolean));
+  const klicove = ['hlavicka', 'hero', 'sekce', 'mapa-mrizka', 'dlazdice', 'detail', 'osa'];
+  zkus(klicove.every((t) => tridyHtml.has(t)), 'klíčové třídy jsou v HTML');
+  zkus(klicove.every((t) => css.includes(`.${t}`)), 'klíčové třídy mají styl v CSS');
+  zkus(!/--[a-z-]+:\s*#[0-9a-f]*[g-z]/i.test(css), 'v CSS nejsou neplatné hodnoty barev');
+}
+
+console.log(`\n${chyb === 0 ? 'OK — všechny kontroly prošly.' : `SELHALO — ${chyb} chyb.`}\n`);
+process.exit(chyb === 0 ? 0 : 1);

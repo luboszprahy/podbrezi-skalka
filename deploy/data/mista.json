@@ -1,0 +1,524 @@
+{
+  "obec": {
+    "nazev": "Podbřezí",
+    "okres": "Rychnov nad Kněžnou",
+    "kraj": "Královéhradecký",
+    "stred": [50.2610, 16.2140],
+    "prvni_zminka": 1388,
+    "obyvatel": 593,
+    "obyvatel_rok": 2025,
+    "nadmorska_vyska": 323,
+    "rozloha_km2": 7.87,
+    "psc": "518 03",
+    "casti": ["Podbřezí", "Chábory", "Lhota Netřeba"],
+    "osady": ["Skalka", "Přímy", "Chábory", "Studánka", "Netřeba", "Škutina"],
+    "oceneni": "Vesnice roku Královéhradeckého kraje 2006"
+  },
+  "kategorie": {
+    "pamatka": { "nazev": "Památky", "barva": "#8c5a2b", "ikona": "🏛" },
+    "sakralni": { "nazev": "Sakrální drobné památky", "barva": "#6b6f8f", "ikona": "✝" },
+    "priroda": { "nazev": "Příroda", "barva": "#3f7d4e", "ikona": "🌿" },
+    "archeologie": { "nazev": "Archeologie a pověsti", "barva": "#8a6d3b", "ikona": "⚱" },
+    "obec": { "nazev": "Život obce", "barva": "#2f6f8f", "ikona": "🏫" },
+    "sluzby": { "nazev": "Služby a zázemí", "barva": "#a8452f", "ikona": "🍽" }
+  },
+  "mista": [
+    {
+      "id": "zamek-skalka",
+      "nazev": "Zámek Skalka",
+      "kategorie": "pamatka",
+      "osada": "Skalka",
+      "souradnice": [50.26341, 16.21323],
+      "datace": "tvrz 1360 · renesance konec 16. stol. · baroko 1736–1739",
+      "pristupnost": "nepřístupný — soukromý majetek, lze prohlédnout zvenčí",
+      "hvezda": true,
+      "perex": "Dominanta obce a nejvýznamnější památka Podbřezí. Barokní zámek stojí na skalnatém ostrohu nad Zlatým potokem — odtud jméno Skalka.",
+      "popis": [
+        "První písemná zmínka o tvrzi pochází z roku 1360, kdy ji drželi Ješek a Půta ze Skalky. Roku 1567 se panství vrátilo Ostrovským ze Skalky a Vilém Ostrovský nechal gotickou tvrz přestavět na renesanční sídlo. Na přelomu 16. a 17. století nahradila původní tvrz kamenná budova, pod níž byla ve skále vytesána dvě patra sklepů.",
+        "Ostrovští rytíři se po roce 1620 včas přiklonili ke katolictví, a o majetek tak nepřišli. Jejich rod ale roku 1646 vymřel po meči a Skalku získal sňatkem Jan Mladota ze Solopisk. Mladotové v letech 1736–1739 provedli velkou přestavbu do dnešní raně rokokové podoby — v Čechách dost vzácné a ojedinělé. Zámecká kaple zabírá téměř pětinu objemu budovy. Fasádu řešily nápadné barevné kontrasty bílé a červené.",
+        "Roku 1800 zámek koupil František Gundakar Colloredo-Mansfeld. Po dalších změnách majitelů objekt více než sto let chátral; rozsáhlá obnova proběhla v letech 1959–1963, kdy získal zpět původní barevnost, a další v 80. letech ze státních prostředků.",
+        "Po roce 1989 byl zámek v restituci vrácen dědicům a následně prodán soukromé firmě, která ho postupně opravuje. Veřejnosti přístupný není. Do zámecké zahrady bylo roku 1973 přeneseno barokní schodiště z kostela Nanebevzetí Panny Marie v Neratově; spor o jeho vlastnictví později rozhodl Nejvyšší soud ve prospěch nových majitelů, protože bylo zabetonováno.",
+        "Antonín Mladota ze Solopisk posloužil jako historická předloha postavy v románu Aloise Jiráska Temno, jehož děj je na Skalku umístěn."
+      ],
+      "fakta": [
+        ["Kulturní památka", "rejstř. č. 22411/6-2381"],
+        ["Sloh", "renesance, baroko, rané rokoko"],
+        ["Poloha", "skalnatý ostroh nad Zlatým potokem"]
+      ],
+      "zdroje": [
+        { "nazev": "Wikipedie — Skalka (zámek, okres Rychnov n. Kn.)", "url": "https://cs.wikipedia.org/wiki/Skalka_(z%C3%A1mek,_okres_Rychnov_nad_Kn%C4%9B%C5%BEnou)" },
+        { "nazev": "hrady.cz — zámek Skalka", "url": "https://www.hrady.cz/?OID=3479" },
+        { "nazev": "Orlické hory a Podorlicko — Zámek Skalka", "url": "https://www.hkregion.cz/dr-cs/102445-zamek-skalka.html" }
+      ]
+    },
+    {
+      "id": "zidovsky-hrbitov",
+      "nazev": "Židovský hřbitov",
+      "kategorie": "pamatka",
+      "osada": "Skalka",
+      "souradnice": [50.26281, 16.21884],
+      "datace": "založen kolem roku 1700 · náhrobky 1725–1906",
+      "pristupnost": "volně přístupný, cca 300 m východně od zámku",
+      "hvezda": true,
+      "perex": "Lesní hřbitov v údolí Zlatého potoka, řazený mezi nejcennější a nejromantičtější židovská pohřebiště východních Čech.",
+      "popis": [
+        "Hřbitov vznikl kolem roku 1700 na pozemku, který místní židovské komunitě darovali Mladotové ze Solopisk. Leží asi 300 m východně od zámku Skalka na pravém břehu Zlatého potoka (Dědiny), uprostřed lesa.",
+        "Na ploše 691 m² stojí přibližně devadesát ručně tesaných barokních a klasicistních náhrobků s hebrejskými nápisy. Nejstarší je z roku 1725, poslední pohřeb se konal roku 1906 — šlo o Samuela Kische, jehož pyramidový náhrobek byl podle židovských pravidel vztyčen o rok později. Obec sama uvádí 92 náhrobků.",
+        "V 90. letech 20. století prošel hřbitov obnovou: byl vyčištěn od náletové zeleně, opravena obvodová zeď z opuky a znovu vztyčeny povalené kameny. Brána stojí na místě márnice, zbořené roku 1911. O areál pečuje Židovská obec v Praze.",
+        "Alois Jirásek sem v románu Temno umístil „zarostlý hřbitov židovský\" jako místo, kterému se okolní lidé vyhýbali. K místu se váže i pověst o lakomci Löwovi."
+      ],
+      "fakta": [
+        ["Kulturní památka", "od roku 1988, rejstř. č. 28696/6-2384"],
+        ["Rozloha", "691 m²"],
+        ["Náhrobky", "cca 90 (obec uvádí 92), 1725–1906"]
+      ],
+      "zdroje": [
+        { "nazev": "Wikipedie — Židovský hřbitov v Podbřezí", "url": "https://cs.wikipedia.org/wiki/%C5%BDidovsk%C3%BD_h%C5%99bitov_v_Podb%C5%99ez%C3%AD" },
+        { "nazev": "Od kladských hranic — Židovský hřbitov v Podbřezí", "url": "https://odkladskychhranic.wordpress.com/2019/04/07/zidovsky-hrbitov-v-podbrezi/" },
+        { "nazev": "Obec Podbřezí — O obci", "url": "https://www.podbrezi.cz/obec/o-obci/" }
+      ]
+    },
+    {
+      "id": "byvala-synagoga",
+      "nazev": "Bývalá synagoga",
+      "kategorie": "pamatka",
+      "osada": "Skalka",
+      "cp": "56",
+      "souradnice": [50.26324, 16.21238],
+      "datace": "snad 1812 · bohoslužby do roku 1888",
+      "pristupnost": "soukromý dům, pouze pohled z cesty",
+      "perex": "Nenápadný dům čp. 56 pod zámkem je posledním hmotným pozůstatkem skalecké židovské obce.",
+      "popis": [
+        "Synagoga byla postavena patrně roku 1812 a bohoslužby se v ní konaly do roku 1888. Židovská škola zanikla už roku 1863 pro nedostatek dětí.",
+        "Po uzavření byla budova prodána a přestavěna na chudobinec, po roce 1923 na byty a od roku 1982 sloužila k rekreaci. Na přelomu 20. a 21. století ji necitlivé úpravy připravily i o poslední původní architektonické prvky.",
+        "Uvolnění poměrů po roce 1848 vedlo k odchodu židovských rodin z Podbřezí. Na přelomu století skalecká židovská obec zanikla a několik posledních členů přešlo k obci v Dobrušce."
+      ],
+      "fakta": [
+        ["Číslo popisné", "Podbřezí 56"],
+        ["Bohoslužby", "do roku 1888"]
+      ],
+      "zdroje": [
+        { "nazev": "Židovské památky Čech, Moravy a Slezska — Podbřezí", "url": "http://pamatky.kehilaprag.cz/hledani/podbrezi" },
+        { "nazev": "itras.cz — Židovský hřbitov Podbřezí, Skalka", "url": "https://itras.cz/zidovsky-hrbitov-podbrezi/" }
+      ]
+    },
+    {
+      "id": "sousosi-nejsvetejsi-trojice",
+      "nazev": "Sousoší Nejsvětější Trojice",
+      "kategorie": "sakralni",
+      "osada": "Skalka",
+      "souradnice": [50.26362, 16.21231],
+      "datace": "barokní",
+      "pristupnost": "volně přístupné",
+      "perex": "Jedna ze tří sakrálních plastik, které Wikipedie uvádí mezi pamětihodnostmi obce, stojí v bezprostředním sousedství zámku.",
+      "popis": [
+        "Sousoší Nejsvětější Trojice patří spolu se sochou Panny Marie a sochou svatého Antonína k trojici sakrálních plastik uváděných mezi pamětihodnostmi Podbřezí.",
+        "Stojí několik desítek metrů severně od zámku Skalka, u cesty směřující k židovskému hřbitovu."
+      ],
+      "fakta": [
+        ["Poloha", "u zámku Skalka"]
+      ],
+      "zdroje": [
+        { "nazev": "Wikipedie — Podbřezí", "url": "https://cs.wikipedia.org/wiki/Podb%C5%99ez%C3%AD" },
+        { "nazev": "OpenStreetMap — Nejsvětější Trojice", "url": "https://www.openstreetmap.org/?mlat=50.26362&mlon=16.21231&zoom=18" }
+      ]
+    },
+    {
+      "id": "socha-panny-marie",
+      "nazev": "Socha Panny Marie s chronogramem",
+      "kategorie": "sakralni",
+      "osada": "Podbřezí",
+      "souradnice": [50.25923, 16.21168],
+      "datace": "barokní",
+      "pristupnost": "volně přístupná",
+      "perex": "Plastika s latinským nápisem, v němž jsou velká písmena zároveň římskými číslicemi — chronogramem skrývajícím rok vzniku.",
+      "popis": [
+        "Nápis na podstavci zní: „In DeIparae VIrgInIs sIne Labe ConCeptae honoreM\" — tedy „Ke cti Bohorodičky Panny počaté bez poskvrny\". Zvýrazněná písmena tvoří chronogram.",
+        "Následuje citát: „REDDAM QUAE VOVI SUSCIPE VOTA DEUS\" — „Splním, co jsem slíbil; přijmi mé sliby, Bože\".",
+        "Socha stojí u silnice v jižní části Podbřezí, mezi obcí a motelem."
+      ],
+      "fakta": [
+        ["Nápis", "latinský chronogram"]
+      ],
+      "zdroje": [
+        { "nazev": "OpenStreetMap — nápis na podstavci", "url": "https://www.openstreetmap.org/?mlat=50.25923&mlon=16.21168&zoom=18" },
+        { "nazev": "Wikipedie — Podbřezí (pamětihodnosti)", "url": "https://cs.wikipedia.org/wiki/Podb%C5%99ez%C3%AD" }
+      ]
+    },
+    {
+      "id": "skalecky-haj",
+      "nazev": "Přírodní rezervace Skalecký háj",
+      "kategorie": "priroda",
+      "osada": "Skalka",
+      "souradnice": [50.26647, 16.20199],
+      "datace": "vyhlášena 5. července 1984",
+      "pristupnost": "volně přístupná, bez značené cesty",
+      "hvezda": true,
+      "perex": "Tři hektary listnatého lesa na vápnitých opukách nad Dědinou — jaro tu patří koberci bledulí.",
+      "popis": [
+        "Rezervace o rozloze 3,14 ha byla vyhlášena 5. července 1984. Předmětem ochrany je významný ekosystém s bohatou přirozenou vegetací podorlických stanovišť na vápnitých opukách.",
+        "Území má tvar trojúhelníku o stranách kolem 200 metrů; z jeho dolního cípu, který se dotýká Dědiny, vybíhá k jihovýchodu asi 400 m dlouhý úzký pruh při břehu potoka.",
+        "Roste zde jilm ve třech druzích, javory, duby, habr, lípa a jasan. Ze vzácných rostlin kruštík modrofialový, z ohrožených bledule jarní a lilie zlatohlavá.",
+        "Charakteristickým prvkem je odkrytá opuková stráň — právě opuka dala kámen na zámek i na zeď židovského hřbitova."
+      ],
+      "fakta": [
+        ["Kategorie", "přírodní rezervace"],
+        ["Rozloha", "3,14 ha"],
+        ["Vyhlášeno", "5. 7. 1984"]
+      ],
+      "zdroje": [
+        { "nazev": "Wikipedie — Skalecký háj", "url": "https://cs.wikipedia.org/wiki/Skaleck%C3%BD_h%C3%A1j" }
+      ]
+    },
+    {
+      "id": "zlaty-potok",
+      "nazev": "Zlatý potok (Dědina)",
+      "kategorie": "priroda",
+      "osada": "Skalka",
+      "souradnice": [50.26196, 16.21572],
+      "datace": "—",
+      "pristupnost": "volně přístupný, podél toku vede naučná stezka",
+      "perex": "Řeka Dědina se v horním a středním toku jmenuje Zlatý potok. Protéká obcí romantickými zátokami a váže se k ní pověst o rýžování zlata.",
+      "popis": [
+        "Dědina, na horním a středním toku zvaná Zlatý potok, protéká okresy Rychnov nad Kněžnou, Náchod a Hradec Králové. Pod Podbřezím vytváří romantické zákruty v hlubokém údolí.",
+        "Úsek toku mezi Podbřezím a Dobruškou je chráněn jako přírodní památka Dědina u Dobrušky. Předmětem ochrany jsou populace mihule potoční a vranky obecné a jejich biotop — koryto Dědiny včetně přítoků a ramene Zlatého potoka.",
+        "Ke jménu se váže pověst o rýžování zlata. Obcí protéká i Mlýnský potok, který část toku vede zatrubněný pod obcí."
+      ],
+      "fakta": [
+        ["Přírodní památka", "Dědina u Dobrušky"],
+        ["Chráněné druhy", "mihule potoční, vranka obecná"]
+      ],
+      "zdroje": [
+        { "nazev": "Wikipedie — Dědina (řeka)", "url": "https://cs.wikipedia.org/wiki/D%C4%9Bdina_(%C5%99eka)" },
+        { "nazev": "Wikipedie — Dědina u Dobrušky", "url": "https://cs.wikipedia.org/wiki/D%C4%9Bdina_u_Dobru%C5%A1ky" },
+        { "nazev": "Obec Podbřezí — O obci", "url": "https://www.podbrezi.cz/obec/o-obci/" }
+      ]
+    },
+    {
+      "id": "naucna-stezka",
+      "nazev": "Naučná stezka Zlatý potok",
+      "kategorie": "priroda",
+      "osada": "Skalka",
+      "souradnice": [50.26333, 16.21659],
+      "datace": "—",
+      "pristupnost": "volně přístupná",
+      "perex": "Informační panely vedou od zámku podél Zlatého potoka až k židovskému hřbitovu.",
+      "popis": [
+        "Stezka propojuje hlavní zajímavosti Skalky. Panely v terénu se věnují Zlatému potoku, stromům, tématu „Co do lesa nepatří\" a židovskému hřbitovu.",
+        "U zámku stojí navíc panely o zámku Skalka, o přírodních zajímavostech v okolí obce, o značených cyklotrasách a panel s pověstí o Helence Mladotové.",
+        "Rozcestník KČT „Podbřezí židovský hřbitov\" (320 m n. m.) je hlavním orientačním bodem trasy."
+      ],
+      "fakta": [
+        ["Panely", "Zlatý potok, Stromy, Co do lesa nepatří, Židovský hřbitov"],
+        ["Rozcestník KČT", "Podbřezí židovský hřbitov, 320 m n. m."]
+      ],
+      "zdroje": [
+        { "nazev": "OpenStreetMap — panely naučné stezky", "url": "https://www.openstreetmap.org/?mlat=50.26333&mlon=16.21659&zoom=17" }
+      ]
+    },
+    {
+      "id": "povest-helenka",
+      "nazev": "Panel s pověstí o Helence Mladotové",
+      "kategorie": "archeologie",
+      "osada": "Skalka",
+      "souradnice": [50.26255, 16.2132],
+      "datace": "—",
+      "pristupnost": "volně přístupný, u zámku",
+      "perex": "Informační panel pod zámkem připomíná místní pověst spjatou s rodem Mladotů ze Solopisk.",
+      "popis": [
+        "Panel stojí v prostoru pod zámkem Skalka, mezi ostatními tabulemi naučné stezky. Rod Mladotů ze Solopisk držel Skalku od roku 1646 a stojí i za barokní přestavbou zámku."
+      ],
+      "fakta": [
+        ["Typ", "informační panel"]
+      ],
+      "zdroje": [
+        { "nazev": "OpenStreetMap — panel Pověst o Helence Mladotové", "url": "https://www.openstreetmap.org/?mlat=50.26255&mlon=16.2132&zoom=18" }
+      ]
+    },
+    {
+      "id": "spanelsky-kriz",
+      "nazev": "Španělský kříž",
+      "kategorie": "sakralni",
+      "osada": "Chábory",
+      "souradnice": [50.26759, 16.20679],
+      "datace": "napoleonské války",
+      "pristupnost": "volně přístupný, v polích nad obcí",
+      "perex": "Kříž s nápisem „Španělský kříž z napoleonské války\" — připomínka evropských dějin uprostřed podorlické krajiny.",
+      "popis": [
+        "Kříž nese nápis ŠPANĚLSKÝ KŘÍŽ Z NAPOLEONSKÉ VÁLKY. Stojí severozápadně od Podbřezí, mezi Skalkou a Chábory.",
+        "Mezi památky obce ho řadí i místopisné přehledy Podbřezí."
+      ],
+      "fakta": [
+        ["Nápis", "ŠPANĚLSKÝ KŘÍŽ Z NAPOLEONSKÉ VÁLKY"]
+      ],
+      "zdroje": [
+        { "nazev": "OpenStreetMap — Španělský kříž", "url": "https://www.openstreetmap.org/?mlat=50.26759&mlon=16.20679&zoom=18" },
+        { "nazev": "Místopisný průvodce — Podbřezí", "url": "https://www.mistopisy.cz/pruvodce/obec/2536/podbrezi/" }
+      ]
+    },
+    {
+      "id": "sedivy-krizek",
+      "nazev": "Šedivý křížek",
+      "kategorie": "sakralni",
+      "osada": "Lhota Netřeba",
+      "souradnice": [50.25987, 16.23295],
+      "datace": "—",
+      "pristupnost": "volně přístupný",
+      "perex": "Drobná sakrální památka na jižním okraji Lhoty Netřeby.",
+      "popis": [
+        "Kříž se svým lidovým jménem patří k síti drobných sakrálních památek, kterými je katastr Podbřezí hustě posetý — v obci a nejbližším okolí jich je evidováno přes deset."
+      ],
+      "fakta": [
+        ["Typ", "kříž u cesty"]
+      ],
+      "zdroje": [
+        { "nazev": "OpenStreetMap — Šedivý křížek", "url": "https://www.openstreetmap.org/?mlat=50.25987&mlon=16.23295&zoom=18" }
+      ]
+    },
+    {
+      "id": "krize-lhota-netreba",
+      "nazev": "Kříže ve Lhotě Netřebě",
+      "kategorie": "sakralni",
+      "osada": "Lhota Netřeba",
+      "souradnice": [50.26861, 16.22298],
+      "datace": "—",
+      "pristupnost": "volně přístupné",
+      "perex": "Ve Lhotě Netřebě a jejím okolí stojí několik křížů evidovaných v databázi drobných památek.",
+      "popis": [
+        "Kříže jsou zdokumentovány ve Lhotě Netřebě, ve Lhotě u Dobrušky, severně od Netřeby i jihovýchodně od Lhoty. Tvoří charakteristickou síť orientačních a poutních bodů v otevřené krajině mezi poli.",
+        "Další kříž stojí u cesty k židovskému hřbitovu a jeden jižně od Podbřezí."
+      ],
+      "fakta": [
+        ["Počet v katastru", "8 a více evidovaných křížů"]
+      ],
+      "zdroje": [
+        { "nazev": "OpenStreetMap — drobné památky v katastru", "url": "https://www.openstreetmap.org/#map=14/50.2650/16.2140" }
+      ]
+    },
+    {
+      "id": "pomnik-padlym",
+      "nazev": "Pomník padlým",
+      "kategorie": "sakralni",
+      "osada": "Podbřezí",
+      "souradnice": [50.26033, 16.21354],
+      "datace": "—",
+      "pristupnost": "volně přístupný, v centru obce",
+      "perex": "Pomník obětem válek stojí v centru Podbřezí u obecního úřadu.",
+      "popis": [
+        "Pomník padlých je součástí veřejného prostoru v centru obce, v sousedství obecního úřadu, pošty a hasičské zbrojnice."
+      ],
+      "fakta": [
+        ["Poloha", "centrum obce"]
+      ],
+      "zdroje": [
+        { "nazev": "OpenStreetMap — Pomník padlým v Podbřezí", "url": "https://www.openstreetmap.org/?mlat=50.26033&mlon=16.21354&zoom=18" }
+      ]
+    },
+    {
+      "id": "zakladni-skola",
+      "nazev": "Základní škola a Montessori mateřská škola",
+      "kategorie": "obec",
+      "osada": "Podbřezí",
+      "souradnice": [50.26201, 16.21243],
+      "datace": "budova 1896–1897 · rekonstrukce 2010–2019",
+      "pristupnost": "provozní budova",
+      "perex": "Školu obec postavila na konci 19. století; po devítileté rekonstrukci v ní vedle základní školy funguje mateřská škola s Montessori pedagogikou.",
+      "popis": [
+        "Budova školy byla vybudována v letech 1896–1897. V roce 1997 se konalo úspěšné setkání rodáků u příležitosti stého výročí školy.",
+        "V letech 2010–2019 prošla škola důkladnou rekonstrukcí a vznikla zde moderní mateřská škola s Montessori pedagogikou."
+      ],
+      "fakta": [
+        ["Postavena", "1896–1897"],
+        ["Web", "zs.podbrezi.cz"]
+      ],
+      "zdroje": [
+        { "nazev": "Obec Podbřezí — O obci", "url": "https://www.podbrezi.cz/obec/o-obci/" },
+        { "nazev": "ZŠ Podbřezí", "url": "http://zs.podbrezi.cz" }
+      ]
+    },
+    {
+      "id": "obecni-urad",
+      "nazev": "Obecní úřad, knihovna a pošta",
+      "kategorie": "obec",
+      "osada": "Podbřezí",
+      "cp": "16",
+      "souradnice": [50.26053, 16.21395],
+      "datace": "—",
+      "pristupnost": "úřední hodiny pondělí–čtvrtek, pátek zavřeno",
+      "perex": "Podbřezí čp. 16 — obecní úřad, místní knihovna a pošta pod jednou střechou. Vedle stojí hasičská zbrojnice.",
+      "popis": [
+        "V budově čp. 16 sídlí obecní úřad, Místní knihovna Podbřezí a pošta. Starostkou obce je Ester Horáková.",
+        "Před úřadem je zásilkovní Z-Box a poštovní schránka; v sousedství hasičská zbrojnice."
+      ],
+      "fakta": [
+        ["Adresa", "Podbřezí 16, 518 03"],
+        ["E-mail", "obec@podbrezi.cz"],
+        ["Telefon", "731 187 007"],
+        ["Web", "www.podbrezi.cz"]
+      ],
+      "zdroje": [
+        { "nazev": "Obec Podbřezí", "url": "https://www.podbrezi.cz/" }
+      ]
+    },
+    {
+      "id": "hostinec-skalka",
+      "nazev": "Hostinec Skalka",
+      "kategorie": "sluzby",
+      "osada": "Podbřezí",
+      "cp": "11",
+      "souradnice": [50.25991, 16.21395],
+      "datace": "—",
+      "pristupnost": "restaurace",
+      "perex": "Hostinec v centru obce, čp. 11.",
+      "popis": [
+        "Hostinec Skalka najdete v centru Podbřezí u obchodu s potravinami. Obec ho uvádí mezi svými službami."
+      ],
+      "fakta": [
+        ["Adresa", "Podbřezí 11, 518 03"],
+        ["Web", "hostinecskalka.cz"]
+      ],
+      "zdroje": [
+        { "nazev": "Obec Podbřezí — Hostinec Skalka", "url": "https://www.podbrezi.cz/sluzby/hostinec-skalka/" }
+      ]
+    },
+    {
+      "id": "motel-skalka",
+      "nazev": "Motel Skalka",
+      "kategorie": "sluzby",
+      "osada": "Podbřezí",
+      "cp": "100",
+      "souradnice": [50.25782, 16.21143],
+      "datace": "—",
+      "pristupnost": "ubytování a restaurace",
+      "perex": "Ubytování a restaurace u hlavní silnice mezi Dobruškou a Rychnovem nad Kněžnou.",
+      "popis": [
+        "Motel nabízí ubytování v deseti dvoulůžkových pokojích s možností přistýlky, každý s vlastním sociálním zařízením. Ubytovat se lze i s domácími mazlíčky.",
+        "Restaurace má kapacitu 70 osob, k dispozici je velký sál a oddělený salonek pro svatby, firemní akce a školení. U objektu je zahrádka s terasou a venkovním grilem."
+      ],
+      "fakta": [
+        ["Adresa", "Podbřezí 100, 518 03"],
+        ["Pokoje", "10 dvoulůžkových"],
+        ["Restaurace", "kapacita 70 osob"],
+        ["Web", "motelskalka.cz"]
+      ],
+      "zdroje": [
+        { "nazev": "Orlické hory a Podorlicko — Motel Skalka", "url": "https://www.hkregion.cz/dr-cs/102775-motel-skalka.html" }
+      ]
+    },
+    {
+      "id": "potraviny",
+      "nazev": "Potraviny Podbřezí",
+      "kategorie": "sluzby",
+      "osada": "Podbřezí",
+      "cp": "75",
+      "souradnice": [50.25991, 16.21371],
+      "datace": "—",
+      "pristupnost": "prodejna",
+      "perex": "Obchod se smíšeným zbožím v centru obce, čp. 75.",
+      "popis": [
+        "Prodejna potravin stojí vedle hostince, naproti obecnímu úřadu. Obec ji uvádí mezi svými službami."
+      ],
+      "fakta": [
+        ["Adresa", "Podbřezí 75, 518 03"]
+      ],
+      "zdroje": [
+        { "nazev": "Obec Podbřezí — Služby", "url": "https://www.podbrezi.cz/" }
+      ]
+    },
+    {
+      "id": "hradiste-chlum",
+      "nazev": "Hradiště na Chlumu",
+      "kategorie": "archeologie",
+      "osada": "v okolí",
+      "souradnice": [50.2545, 16.1930],
+      "datace": "doba bronzová",
+      "pristupnost": "v terénu bez značení",
+      "mimo_katastr": true,
+      "perex": "Zbytky hradiště z doby bronzové a popelnicové pohřebiště lidu lužické kultury.",
+      "popis": [
+        "Vrch Chlum leží po pravé ruce při cestě z Dobrušky k Rychnovu nad Kněžnou. Nese pozůstatky opevněného hradiště z doby bronzové.",
+        "Na svahu Chlumu směrem k Semechnicím bylo objeveno pohřebiště lidu lužické kultury, rovněž z doby bronzové — popelnicové pole.",
+        "Obec řadí keltské osídlení na Chlumu mezi své zajímavosti. Poloha bodu na mapě je orientační."
+      ],
+      "fakta": [
+        ["Období", "doba bronzová"],
+        ["Nález", "popelnicové pohřebiště lužické kultury"]
+      ],
+      "zdroje": [
+        { "nazev": "Místopisný průvodce — Podbřezí", "url": "https://www.mistopisy.cz/pruvodce/obec/2536/podbrezi/" },
+        { "nazev": "Obec Podbřezí — O obci", "url": "https://www.podbrezi.cz/obec/o-obci/" }
+      ]
+    },
+    {
+      "id": "zricenina-chabory",
+      "nazev": "Cháborský hrad (zřícenina)",
+      "kategorie": "archeologie",
+      "osada": "Chábory",
+      "souradnice": [50.27077, 16.19674],
+      "datace": "středověk",
+      "pristupnost": "volně přístupná, informační panel na místě",
+      "mimo_katastr": true,
+      "perex": "Cháborské hradiště leželo při Zlatém potoce jako součást řetězce opevněných sídel na kladsko-bystřických obchodních stezkách.",
+      "popis": [
+        "Tvrziště nad Chábory bývá uváděno jako součást řetězce opevněných bodů podél staré obchodní stezky. Na místě stojí informační panel „Cháborský hrad\".",
+        "Obec Podbřezí řadí cháborské hradiště mezi své zajímavosti; poloha zříceniny podle OpenStreetMap ale leží těsně za hranicí katastru."
+      ],
+      "fakta": [
+        ["Typ", "tvrziště / hradiště"],
+        ["Na místě", "informační panel"]
+      ],
+      "zdroje": [
+        { "nazev": "OpenStreetMap — zřícenina Chábory", "url": "https://www.openstreetmap.org/?mlat=50.27077&mlon=16.19674&zoom=17" },
+        { "nazev": "Obec Podbřezí — O obci", "url": "https://www.podbrezi.cz/obec/o-obci/" }
+      ]
+    },
+    {
+      "id": "studanka-poutni-misto",
+      "nazev": "Studánka — poutní místo s kaplí",
+      "kategorie": "sakralni",
+      "osada": "Studánka",
+      "souradnice": [50.27513, 16.20518],
+      "datace": "—",
+      "pristupnost": "volně přístupné, rozcestník KČT (350 m n. m.)",
+      "mimo_katastr": true,
+      "perex": "Poutní místo s kaplí Narození Panny Marie a sochou svatého Jana Nepomuckého poutníka, severně nad obcí.",
+      "popis": [
+        "U poutního místa Studánka stojí katolická kaple Panny Marie, u níž je umístěn panel „Paměti kaple Narození Panny Marie\".",
+        "Nedaleko, asi 200 m západně, stojí socha svatého Jana Nepomuckého poutníka.",
+        "Místo je označeno rozcestníkem KČT „Studánka — poutní místo\" ve výšce 350 m n. m. Podle hranice katastru v OpenStreetMap leží těsně za hranicí obce, obec však Studánku uvádí mezi svými osadami."
+      ],
+      "fakta": [
+        ["Kaple", "Narození Panny Marie"],
+        ["Socha", "sv. Jan Nepomucký poutník"],
+        ["Nadmořská výška", "350 m"]
+      ],
+      "zdroje": [
+        { "nazev": "OpenStreetMap — kaple P. Marie a poutní místo Studánka", "url": "https://www.openstreetmap.org/?mlat=50.27513&mlon=16.20518&zoom=17" },
+        { "nazev": "Obec Podbřezí — O obci", "url": "https://www.podbrezi.cz/obec/o-obci/" }
+      ]
+    },
+    {
+      "id": "rozcestnik-podchlumi",
+      "nazev": "Podchlumí (u mlýna)",
+      "kategorie": "priroda",
+      "osada": "v okolí",
+      "souradnice": [50.25964, 16.18395],
+      "datace": "—",
+      "pristupnost": "rozcestník KČT, 293 m n. m.",
+      "mimo_katastr": true,
+      "perex": "Rozcestník na červené turistické značce západně od obce, u mlýna na Dědině.",
+      "popis": [
+        "Rozcestník KČT „Podchlumí (u mlýna)\" ve výšce 293 m n. m. je nástupním bodem na červenou značku, která vede z Podbřezí přes Chábory a Podchlumí do Semechnic a dále na Opočno.",
+        "U rozcestníku stojí kříž v Podchlumí s nápisem „Já jsem cesta a pravda i život. Evg. sv. Jana 14.6.\"."
+      ],
+      "fakta": [
+        ["Značka", "červená KČT"],
+        ["Trasa", "Podbřezí – Chábory – Podchlumí – Semechnice – Opočno"]
+      ],
+      "zdroje": [
+        { "nazev": "Od kladských hranic — Židovský hřbitov v Podbřezí", "url": "https://odkladskychhranic.wordpress.com/2019/04/07/zidovsky-hrbitov-v-podbrezi/" },
+        { "nazev": "OpenStreetMap — rozcestník Podchlumí", "url": "https://www.openstreetmap.org/?mlat=50.25964&mlon=16.18395&zoom=17" }
+      ]
+    }
+  ]
+}

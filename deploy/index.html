@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podbřezí a Skalka — informační průvodce obcí</title>
+<meta name="description" content="Informační průvodce obcí Podbřezí na Rychnovsku: zámek Skalka, židovský hřbitov, přírodní rezervace Skalecký háj a interaktivní mapa s popisem jednotlivých objektů a čísel popisných.">
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏰</text></svg>">
+</head>
+<body>
+
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="hlavicka" id="nahoru">
+  <nav class="nav" aria-label="Hlavní navigace">
+    <a class="znacka" href="#nahoru">
+      <span class="znacka-ikona" aria-hidden="true">🌳</span>
+      <span><b>Podbřezí</b><small>okres Rychnov nad Kněžnou</small></span>
+    </a>
+    <button class="nav-prepinac" aria-expanded="false" aria-controls="nav-odkazy">
+      <span></span><span></span><span></span>
+      <span class="jen-ctecka">Menu</span>
+    </button>
+    <ul class="nav-odkazy" id="nav-odkazy">
+      <li><a href="#o-obci">O obci</a></li>
+      <li><a href="#skalka">Skalka</a></li>
+      <li><a href="#mapa">Mapa</a></li>
+      <li><a href="#historie">Historie</a></li>
+      <li><a href="#priroda">Příroda</a></li>
+      <li><a href="#prakticke">Praktické</a></li>
+      <li><a href="#zdroje">Zdroje</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="obsah">
+
+  <section class="hero">
+    <div class="hero-krajina" aria-hidden="true">
+      <div class="vrstva v1"></div><div class="vrstva v2"></div><div class="vrstva v3"></div>
+      <div class="zamecek"></div>
+      <div class="brizy"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="hero-obsah">
+      <p class="nadhlavi">Podorlicko · Královéhradecký kraj</p>
+      <h1>Podbřezí<span>a barokní Skalka</span></h1>
+      <p class="lead">Obec pod břízami a zámek na skále nad Zlatým potokem. Lesní židovský
+        hřbitov, do kterého Jirásek zasadil kus <i>Temna</i>, opukové stráně s bledulemi
+        a přes 270 domů, které tvoří dnešní Podbřezí.</p>
+      <div class="hero-akce">
+        <a class="tlacitko primarni" href="#mapa">Otevřít mapu obce</a>
+        <a class="tlacitko" href="#skalka">Co vidět na Skalce</a>
+      </div>
+      <dl class="hero-cisla">
+        <div><dt>první zmínka</dt><dd>1388</dd></div>
+        <div><dt>obyvatel</dt><dd>593</dd></div>
+        <div><dt>nadm. výška</dt><dd>323 m</dd></div>
+        <div><dt>rozloha</dt><dd>7,87 km²</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sekce" id="o-obci">
+    <div class="sekce-hlavicka">
+      <p class="nadhlavi">01 — Základ</p>
+      <h2>Obec pod břízovým návrším</h2>
+    </div>
+    <div class="dvojice">
+      <div class="proza">
+        <p>Téměř současně se stavbou tvrze na ostrohu nad Zlatým potokem byla pod protějším
+          návrším založena osada. Návrší bylo porostlé břízami — a odtud pochází jméno,
+          které je v republice ojedinělé: <b>Podbřezí</b>. První písemná zmínka pochází
+          z roku 1388.</p>
+        <p>Obec dnes tvoří dvě střediskové vesnice, <b>Podbřezí</b> a <b>Lhota</b>,
+          a šest osad: <b>Skalka</b>, Přímy, Chábory, Studánka, Netřeba a Škutina.
+          Úředně se obec člení na tři části — Podbřezí, Chábory a Lhotu Netřebu.</p>
+        <p>V roce 2006 získalo Podbřezí titul <b>Vesnice roku Královéhradeckého kraje</b>,
+          oceněna byla práce s mládeží a péče o zeleň. Osm místních spolků — hasiči,
+          sportovní klub, sdružení žen a další — pořádá kolem třiceti akcí ročně.</p>
+      </div>
+      <aside class="karta znak">
+        <h3>Znak obce</h3>
+        <p>Ústředním motivem je <b>kmen břízy s kořeny</b>. Dvě zlaté jehnědy symbolizují
+          dvě střediskové vesnice, zelené listy počet osad a fragmenty feudálních znaků
+          odkazují na historické držitele panství. Znak i vlajku obec získala 26. května 2000.</p>
+        <div class="znak-kresba" aria-hidden="true">
+          <div class="stit">
+            <span class="kmen"></span>
+            <span class="list l1"></span><span class="list l2"></span>
+            <span class="jehneda j1"></span><span class="jehneda j2"></span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sekce tmava" id="skalka">
+    <div class="sekce-hlavicka">
+      <p class="nadhlavi">02 — Těžiště</p>
+      <h2>Co je vidět na Skalce</h2>
+      <p class="podnadpis">Osada Skalka je severovýchodní cíp Podbřezí. Na ploše sotva
+        půl kilometru čtverečního stojí zámek, bývalá synagoga, barokní sousoší,
+        lesní židovský hřbitov a přírodní rezervace.</p>
+    </div>
+    <div class="dlazdice" id="skalka-dlazdice"></div>
+  </section>
+
+  <section class="sekce" id="mapa">
+    <div class="sekce-hlavicka">
+      <p class="nadhlavi">03 — Mapa</p>
+      <h2>Interaktivní mapa obce</h2>
+      <p class="podnadpis">Barevné body jsou ověřená místa s popisem. Šedé půdorysy jsou
+        všechny budovy v katastru podle OpenStreetMap — najeďte na ně a uvidíte číslo
+        popisné a část obce.</p>
+    </div>
+
+    <div class="mapa-ovladani">
+      <div class="hledani">
+        <label class="jen-ctecka" for="hledat">Hledat místo nebo číslo popisné</label>
+        <input type="search" id="hledat" placeholder="Hledat: zámek, hřbitov, čp. 56…"
+               autocomplete="off" spellcheck="false">
+        <span class="hledani-ikona" aria-hidden="true">⌕</span>
+      </div>
+      <div class="filtry" id="filtry" role="group" aria-label="Filtr kategorií"></div>
+      <label class="prepinac">
+        <input type="checkbox" id="prepinac-budovy" checked>
+        <span>Půdorysy domů a čísla popisná</span>
+      </label>
+    </div>
+
+    <div class="mapa-mrizka">
+      <div class="mapa-obal">
+        <div id="mapa-platno" role="application" aria-label="Mapa obce Podbřezí"></div>
+        <p class="mapa-hlaska" id="mapa-hlaska" hidden></p>
+      </div>
+      <div class="seznam-obal">
+        <p class="seznam-pocet" id="seznam-pocet"></p>
+        <ul class="seznam" id="seznam-mist"></ul>
+      </div>
+    </div>
+    <p class="poznamka">Zdroj podkladové mapy a půdorysů budov: přispěvatelé
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL).
+      U běžných obytných domů se zobrazuje pouze číslo popisné — veřejně doložené informace
+      o nich nejsou k dispozici a nejsou vymýšleny.</p>
+  </section>
+
+  <section class="sekce" id="historie">
+    <div class="sekce-hlavicka">
+      <p class="nadhlavi">04 — Čas</p>
+      <h2>Osm století v datech</h2>
+    </div>
+    <ol class="osa" id="osa"></ol>
+  </section>
+
+  <section class="sekce tmava" id="priroda">
+    <div class="sekce-hlavicka">
+      <p class="nadhlavi">05 — Krajina</p>
+      <h2>Opuka, bledule a Zlatý potok</h2>
+    </div>
+    <div class="dlazdice" id="priroda-dlazdice"></div>
+  </section>
+
+  <section class="sekce" id="prakticke">
+    <div class="sekce-hlavicka">
+      <p class="nadhlavi">06 — Praktické informace</p>
+      <h2>Jak se sem dostat a co tu funguje</h2>
+    </div>
+    <div class="prakticke-mrizka">
+      <div class="karta">
+        <h3>Doprava</h3>
+        <ul class="seznam-prosty">
+          <li>Silnice <b>I/14</b> prochází západní částí katastru</li>
+          <li>Po silnici mezi <b>Dobruškou a Rychnovem nad Kněžnou</b></li>
+          <li>Hradec Králové 28 km · Rychnov n. Kn. 12 km · Dobruška 6 km</li>
+          <li>Cyklotrasa <b>4329</b>: Jedlová v Orl. horách – Dobré – Lhota u Dobrušky – Chábory</li>
+          <li>Červená turistická značka: Podbřezí – Chábory – Podchlumí – Semechnice – Opočno</li>
+        </ul>
+      </div>
+      <div class="karta">
+        <h3>Obec a úřad</h3>
+        <ul class="seznam-prosty">
+          <li>Obecní úřad, Podbřezí 16, 518 03</li>
+          <li>Starostka: Ester Horáková</li>
+          <li>Telefon: <a href="tel:+420731187007">731 187 007</a></li>
+          <li>E-mail: <a href="mailto:obec@podbrezi.cz">obec@podbrezi.cz</a></li>
+          <li>Úřední hodiny pondělí–čtvrtek, v pátek zavřeno</li>
+          <li><a href="https://www.podbrezi.cz/" target="_blank" rel="noopener">www.podbrezi.cz</a></li>
+        </ul>
+      </div>
+      <div class="karta">
+        <h3>Služby v obci</h3>
+        <ul class="seznam-prosty">
+          <li>Hostinec Skalka — Podbřezí 11</li>
+          <li>Motel Skalka — Podbřezí 100 (10 pokojů, restaurace pro 70 osob)</li>
+          <li>Potraviny — Podbřezí 75</li>
+          <li>Pošta a knihovna — Podbřezí 16</li>
+          <li>Základní a Montessori mateřská škola</li>
+        </ul>
+      </div>
+      <div class="karta zvyraznena">
+        <h3>Než vyrazíte</h3>
+        <p><b>Zámek Skalka je v soukromém vlastnictví a veřejnosti nepřístupný.</b>
+          Prohlédnout si ho lze jen zvenčí od cesty. Volně přístupné jsou naopak
+          židovský hřbitov, přírodní rezervace Skalecký háj, naučná stezka podél
+          Zlatého potoka a všechny drobné sakrální památky.</p>
+        <p>Bývalá synagoga čp. 56 je obydlený soukromý dům — respektujte prosím soukromí.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekce" id="zdroje">
+    <div class="sekce-hlavicka">
+      <p class="nadhlavi">07 — Odkud to víme</p>
+      <h2>Zdroje</h2>
+      <p class="podnadpis">Každý údaj na tomto webu má dohledatelný zdroj. U jednotlivých
+        míst je uveden přímo v jejich detailu.</p>
+    </div>
+    <ul class="zdroje-seznam" id="zdroje-seznam"></ul>
+  </section>
+
+</main>
+
+<footer class="paticka">
+  <p><b>Podbřezí a Skalka</b> — neoficiální informační průvodce obcí.
+     Oficiální web obce: <a href="https://www.podbrezi.cz/" target="_blank" rel="noopener">podbrezi.cz</a>.</p>
+  <p>Mapová data © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>,
+     licence ODbL. Texty čerpají z veřejných zdrojů uvedených v sekci Zdroje.</p>
+</footer>
+
+<div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-nazev">
+  <div class="detail-pozadi" data-zavrit></div>
+  <article class="detail-panel">
+    <button class="detail-zavrit" data-zavrit aria-label="Zavřít detail">✕</button>
+    <div class="detail-telo" id="detail-telo"></div>
+  </article>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
