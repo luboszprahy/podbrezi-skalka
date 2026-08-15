@@ -15,22 +15,24 @@ const stav = {
 
 const el = (id) => document.getElementById(id);
 
-/* ── načtení dat ─────────────────────────────────────────── */
+/* ── načtení dat ─────────────────────────────────────────────
+   Data jsou zapečená v data.js (window.DATA), ne donačítaná přes fetch().
+   Bez toho by web nefungoval po otevření přímo z disku (file://). */
 
-async function nacti(cesta) {
-  const r = await fetch(cesta);
-  if (!r.ok) throw new Error(`${cesta}: HTTP ${r.status}`);
-  return r.json();
+function nacti(klic) {
+  const d = window.DATA?.[klic];
+  if (!d) throw new Error(`chybí data: ${klic}`);
+  return d;
 }
 
-async function start() {
+function start() {
   zvyrazneniSekci();
   let data;
   try {
-    data = await nacti('data/mista.json');
+    data = nacti('mista');
   } catch (e) {
-    chyba('Nepodařilo se načíst data o místech. Otevřete web přes lokální server '
-        + '(např. <code>python -m http.server</code>), ne přímo ze souboru.');
+    chyba('Nepodařilo se načíst data o místech — chybí nebo je poškozen soubor '
+        + '<code>data.js</code>.');
     console.error(e);
     return;
   }
@@ -345,7 +347,7 @@ function postavMapu() {
   });
 }
 
-async function nactiPodklad() {
+function nactiPodklad() {
   const styly = {
     hranice: { color: '#8c6f45', weight: 2, dashArray: '7 5', fill: false, interactive: false },
     plochy: { color: '#3f7d4e', weight: 1.5, fillColor: '#3f7d4e', fillOpacity: .18 },
@@ -354,8 +356,7 @@ async function nactiPodklad() {
 
   for (const [jmeno, styl] of Object.entries(styly)) {
     try {
-      const gj = await nacti(`data/${jmeno}.geojson`);
-      const vrstva = L.geoJSON(gj, { style: styl, renderer: L.canvas() });
+      const vrstva = L.geoJSON(nacti(jmeno), { style: styl, renderer: L.canvas() });
       if (jmeno === 'plochy') {
         vrstva.eachLayer((l) => {
           const p = l.feature.properties;
@@ -369,11 +370,9 @@ async function nactiPodklad() {
   }
 
   try {
-    const budovy = await nacti('data/budovy.geojson');
-    const adresy = await nacti('data/adresy.geojson');
-    vykresliBudovy(budovy, adresy);
+    vykresliBudovy(nacti('budovy'), nacti('adresy'));
   } catch (e) {
-    chyba('Nepodařilo se načíst půdorysy budov. Mapa i seznam míst fungují dál.');
+    chyba('Nepodařilo se vykreslit půdorysy budov. Mapa i seznam míst fungují dál.');
     console.error(e);
   }
 }

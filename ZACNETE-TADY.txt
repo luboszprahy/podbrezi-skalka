@@ -1,0 +1,67 @@
+WEB OBCE PODBREZI A ZAMEK SKALKA
+================================
+
+JAK SI WEB PROHLEDNOUT
+----------------------
+
+1. Rozbalte celou slozku z archivu na disk.
+   (Nestaci ji jen otevrit v okne ZIPu - je potreba ji opravdu rozbalit,
+   napriklad pravym tlacitkem na soubor ZIP -> "Extrahovat vse".)
+
+2. Ve slozce najdete soubor  index.html
+   Kliknete na nej dvakrat. Otevre se v prohlizeci.
+
+3. Hotovo. Nic se neinstaluje, nic nebezi na pozadi.
+
+
+CO JE POTREBA
+-------------
+
+Pripojeni k internetu - podkladova mapa (silnice, lesy, reky) se stahuje
+z OpenStreetMap. Bez internetu se web otevre a texty i fotografie budou
+fungovat, ale mapa zustane prazdna.
+
+Jinak nic. Zadny program, zadna instalace.
+
+
+CO NA WEBU NAJDETE
+------------------
+
+index.html         hlavni stranka obce - o obci, co videt na Skalce,
+                   interaktivni mapa, historie, priroda, prakticke informace
+
+zamek-skalka.html  samostatna kapitola o zamku Skalka - casova osa od roku
+                   1305, drzitele panstvi, zamecka kaple, Jiraskovo Temno
+
+
+V MAPE
+------
+
+Barevne body    = popsana mista, kliknutim se otevre podrobny text
+Sede pudorysy   = vsechny budovy v katastru, po najeti mysi ukazou
+                  cislo popisne
+Vyhledavani     = hledejte nazev mista nebo cislo popisne (napr. "56")
+Filtry          = zobrazi jen pamatky, prirodu, sluzby a podobne
+
+
+ODKUD DATA POCHAZEJI
+--------------------
+
+Mapove podklady, pudorysy budov a cisla popisna:
+  (c) prispevatele OpenStreetMap, licence ODbL
+  https://www.openstreetmap.org/copyright
+
+Fotografie: Lubos Felcman
+
+Texty cerpaji z verejnych zdroju, ktere jsou uvedeny primo u kazdeho mista
+a v sekci Zdroje.
+
+
+POZNAMKA
+--------
+
+Jde o neoficialni informacni web. Oficialni stranky obce jsou na adrese
+https://www.podbrezi.cz/
+
+Web je take verejne dostupny online:
+https://luboszprahy.github.io/podbrezi-skalka/
