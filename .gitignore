@@ -1,0 +1,8 @@
+# Originály fotek z fotoaparátu (~280 MB) do repozitáře nepatří.
+# Do webu se z nich generují zmenšeniny v deploy/assets/foto/ (src/build_photos.py),
+# a ty verzované jsou. Originály si drž zálohované mimo git.
+input/drive-download-*/
+input/drive-download-*.zip
+
+# Pracovní náhledy pro výběr fotek
+runs/nahledy/

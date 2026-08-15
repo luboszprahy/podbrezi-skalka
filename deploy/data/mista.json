@@ -14,6 +14,13 @@
     "osady": ["Skalka", "Přímy", "Chábory", "Studánka", "Netřeba", "Škutina"],
     "oceneni": "Vesnice roku Královéhradeckého kraje 2006"
   },
+  "foto_autor": "Luboš Felcman",
+  "galerie_obec": [
+    { "soubor": "obec-1", "popis": "Rybník v obci se zrcadlícími se staveními." },
+    { "soubor": "obec-2", "popis": "Dřevěné sochy rybařící žáby a kapra v rybníce." },
+    { "soubor": "obec-3", "popis": "Vánoční strom a dřevěný betlém na návsi." },
+    { "soubor": "hostinec-skalka-1", "popis": "Křižovatka v centru obce s Hostincem Skalka." }
+  ],
   "kategorie": {
     "pamatka": { "nazev": "Památky", "barva": "#8c5a2b", "ikona": "🏛" },
     "sakralni": { "nazev": "Sakrální drobné památky", "barva": "#6b6f8f", "ikona": "✝" },
@@ -43,7 +50,14 @@
       "fakta": [
         ["Kulturní památka", "rejstř. č. 22411/6-2381"],
         ["Sloh", "renesance, baroko, rané rokoko"],
-        ["Poloha", "skalnatý ostroh nad Zlatým potokem"]
+        ["Zámecká kaple", "sv. Jana Nepomuckého, téměř pětina objemu budovy"],
+        ["Poloha", "slínovcový ostroh nad Zlatým potokem, 330 m n. m."]
+      ],
+      "detail_stranka": "zamek-skalka.html",
+      "fotky": [
+        { "soubor": "zamek-skalka-1", "popis": "Zámek na skále nad Zlatým potokem od jihu, v podvečerním světle." },
+        { "soubor": "zamek-skalka-2", "popis": "Pohled od mostu přes Zlatý potok, vlevo budova školy." },
+        { "soubor": "zamek-skalka-3", "popis": "Zámek a škola od silnice, pod zámkem obnažená skála." }
       ],
       "zdroje": [
         { "nazev": "Wikipedie — Skalka (zámek, okres Rychnov n. Kn.)", "url": "https://cs.wikipedia.org/wiki/Skalka_(z%C3%A1mek,_okres_Rychnov_nad_Kn%C4%9B%C5%BEnou)" },
@@ -57,25 +71,37 @@
       "kategorie": "pamatka",
       "osada": "Skalka",
       "souradnice": [50.26281, 16.21884],
-      "datace": "založen kolem roku 1700 · náhrobky 1725–1906",
+      "datace": "založen 1725 · poslední pohřeb 1906",
       "pristupnost": "volně přístupný, cca 300 m východně od zámku",
       "hvezda": true,
       "perex": "Lesní hřbitov v údolí Zlatého potoka, řazený mezi nejcennější a nejromantičtější židovská pohřebiště východních Čech.",
       "popis": [
-        "Hřbitov vznikl kolem roku 1700 na pozemku, který místní židovské komunitě darovali Mladotové ze Solopisk. Leží asi 300 m východně od zámku Skalka na pravém břehu Zlatého potoka (Dědiny), uprostřed lesa.",
-        "Na ploše 691 m² stojí přibližně devadesát ručně tesaných barokních a klasicistních náhrobků s hebrejskými nápisy. Nejstarší je z roku 1725, poslední pohřeb se konal roku 1906 — šlo o Samuela Kische, jehož pyramidový náhrobek byl podle židovských pravidel vztyčen o rok později. Obec sama uvádí 92 náhrobků.",
-        "V 90. letech 20. století prošel hřbitov obnovou: byl vyčištěn od náletové zeleně, opravena obvodová zeď z opuky a znovu vztyčeny povalené kameny. Brána stojí na místě márnice, zbořené roku 1911. O areál pečuje Židovská obec v Praze.",
+        "Podle informačního panelu obce byl hřbitov založen roku 1725, kdy vrchnost vyčlenila v lese samostatné místo pro židovské obyvatele Skalky. Jako první zde byl pochován Lipman, který zemřel 21. listopadu 1725; jeho náhrobní stéla je vytesána v barokním slohu. Starší náhrobky renesančního kvádrového tvaru se na skaleckém hřbitově nevyskytují. Wikipedie a další prameny uvádějí založení volněji „kolem roku 1700\" jako dar Mladotů ze Solopisk místní židovské komunitě.",
+        "Hřbitov leží asi 300 m východně od zámku Skalka na pravém břehu Zlatého potoka (Dědiny), uprostřed lesa. Na ploše 691 m² stojí podle obce přes osmdesát dochovaných náhrobků; jiné prameny uvádějí kolem devadesáti až 92. Neznamená to, že je zde pohřben stejný počet zemřelých — mnozí náhrobek neměli vůbec a mnohé kameny vzaly za své. Pohřbeni jsou zde židé ze Skalky, ale i z blízkého Dobrého a Přepych, kde žily jen osamocené rodiny.",
+        "Bohatě zdobené barokní náhrobky z 18. století dokládají prosperitu obce, jednodušší kameny z 19. století její úpadek. Nejmladší náhrobky jsou dílem nežidovských kameníků a mají latinkou psané české texty. Náhrobní kameny zdobí koruna, konvičky, svitky tóry, Davidova hvězda a zvláštností skaleckého hřbitova jsou motivy tulipánů.",
+        "Kamennou zeď z opuky několikrát silně poškodil rozvodněný Zlatý potok — velké povodně byly v osmdesátých letech 19. století a blesková povodeň v roce 1998. Při opravě hřbitova roku 1911 byla odstraněna polorozpadlá márnice, která sloužila jako vstupní objekt; roku 1925 byla opravena přístupová cesta a ve vchodu zasazena ozdobná kovová branka. V 90. letech 20. století byl areál vyčištěn od náletové zeleně a povalené kameny znovu vztyčeny. Péči dnes vykonává společnost Matana a. s. z pověření vlastníka, Židovské obce v Praze.",
+        "Poslední pohřeb se konal roku 1906 — šlo o Samuela Kische, jehož pyramidový náhrobek byl podle židovských pravidel vztyčen o rok později. Tím židovské osídlení Skalky definitivně zaniklo.",
         "Alois Jirásek sem v románu Temno umístil „zarostlý hřbitov židovský\" jako místo, kterému se okolní lidé vyhýbali. K místu se váže i pověst o lakomci Löwovi."
       ],
       "fakta": [
         ["Kulturní památka", "od roku 1988, rejstř. č. 28696/6-2384"],
         ["Rozloha", "691 m²"],
-        ["Náhrobky", "cca 90 (obec uvádí 92), 1725–1906"]
+        ["Náhrobky", "přes 80 dochovaných, 1725–1906"],
+        ["První pohřbený", "Lipman, † 21. 11. 1725"],
+        ["Správa", "Matana a. s. pro Židovskou obec v Praze"]
+      ],
+      "fotky": [
+        { "soubor": "zidovsky-hrbitov-2", "popis": "Řada náhrobků v bukovém lese v listopadovém světle." },
+        { "soubor": "zidovsky-hrbitov-1", "popis": "Ozdobná kovová branka z roku 1925 na místě zbořené márnice, vpravo jez na Zlatém potoce." },
+        { "soubor": "zidovsky-hrbitov-4", "popis": "Barokní náhrobek s hebrejským nápisem a kamínky, které na něj kladou návštěvníci." },
+        { "soubor": "zidovsky-hrbitov-3", "popis": "Pohled do horní části hřbitova s opukovou obvodovou zdí." },
+        { "soubor": "zidovsky-hrbitov-5", "popis": "Náhrobky u zdi, za kterou teče Zlatý potok." }
       ],
       "zdroje": [
         { "nazev": "Wikipedie — Židovský hřbitov v Podbřezí", "url": "https://cs.wikipedia.org/wiki/%C5%BDidovsk%C3%BD_h%C5%99bitov_v_Podb%C5%99ez%C3%AD" },
         { "nazev": "Od kladských hranic — Židovský hřbitov v Podbřezí", "url": "https://odkladskychhranic.wordpress.com/2019/04/07/zidovsky-hrbitov-v-podbrezi/" },
-        { "nazev": "Obec Podbřezí — O obci", "url": "https://www.podbrezi.cz/obec/o-obci/" }
+        { "nazev": "Obec Podbřezí — O obci", "url": "https://www.podbrezi.cz/obec/o-obci/" },
+        { "nazev": "Informační panel č. 6 naučné stezky Zlatý potok (Obec Podbřezí), na místě", "url": "" }
       ]
     },
     {
@@ -188,6 +214,10 @@
         ["Přírodní památka", "Dědina u Dobrušky"],
         ["Chráněné druhy", "mihule potoční, vranka obecná"]
       ],
+      "fotky": [
+        { "soubor": "zlaty-potok-1", "popis": "Jez na Zlatém potoce pod zdí židovského hřbitova." },
+        { "soubor": "zlaty-potok-2", "popis": "Lávka přes potok v olšovém porostu na dně údolí." }
+      ],
       "zdroje": [
         { "nazev": "Wikipedie — Dědina (řeka)", "url": "https://cs.wikipedia.org/wiki/D%C4%9Bdina_(%C5%99eka)" },
         { "nazev": "Wikipedie — Dědina u Dobrušky", "url": "https://cs.wikipedia.org/wiki/D%C4%9Bdina_u_Dobru%C5%A1ky" },
@@ -204,13 +234,18 @@
       "pristupnost": "volně přístupná",
       "perex": "Informační panely vedou od zámku podél Zlatého potoka až k židovskému hřbitovu.",
       "popis": [
-        "Stezka propojuje hlavní zajímavosti Skalky. Panely v terénu se věnují Zlatému potoku, stromům, tématu „Co do lesa nepatří\" a židovskému hřbitovu.",
-        "U zámku stojí navíc panely o zámku Skalka, o přírodních zajímavostech v okolí obce, o značených cyklotrasách a panel s pověstí o Helence Mladotové.",
-        "Rozcestník KČT „Podbřezí židovský hřbitov\" (320 m n. m.) je hlavním orientačním bodem trasy."
+        "Stezka propojuje hlavní zajímavosti Skalky a má šest zastávek: 1. Zámek Skalka — 2. Pověst o Helence — 3. Stromy — 4. Co do lesa nepatří — 5. Zlatý potok — 6. Židovský hřbitov. Pořadí je uvedeno v patě každého panelu.",
+        "Panely vydala obec Podbřezí a nesou její znak s kmenem břízy. Poslední z nich, u židovského hřbitova, patří k nejobsáhlejším — shrnuje dějiny skalecké židovské obce, popisuje motivy na náhrobcích a otiskuje historické fotografie hřbitova z konce 19. století, z 30. let 20. století a po povodni roku 1998.",
+        "U zámku stojí navíc panely o přírodních zajímavostech v okolí obce a o značených cyklotrasách. Hlavním orientačním bodem trasy je rozcestník KČT „Podbřezí židovský hřbitov\" ve výšce 320 m n. m."
       ],
       "fakta": [
-        ["Panely", "Zlatý potok, Stromy, Co do lesa nepatří, Židovský hřbitov"],
+        ["Zastávek", "6"],
+        ["Vydala", "Obec Podbřezí"],
         ["Rozcestník KČT", "Podbřezí židovský hřbitov, 320 m n. m."]
+      ],
+      "fotky": [
+        { "soubor": "naucna-stezka-1", "popis": "Lávka přes Zlatý potok s červenou turistickou značkou na kmeni." },
+        { "soubor": "naucna-stezka-2", "popis": "Panel č. 6 „Židovský hřbitov\" se znakem obce Podbřezí." }
       ],
       "zdroje": [
         { "nazev": "OpenStreetMap — panely naučné stezky", "url": "https://www.openstreetmap.org/?mlat=50.26333&mlon=16.21659&zoom=17" }
@@ -376,6 +411,9 @@
       "fakta": [
         ["Adresa", "Podbřezí 11, 518 03"],
         ["Web", "hostinecskalka.cz"]
+      ],
+      "fotky": [
+        { "soubor": "hostinec-skalka-1", "popis": "Hostinec Skalka na křižovatce v centru obce." }
       ],
       "zdroje": [
         { "nazev": "Obec Podbřezí — Hostinec Skalka", "url": "https://www.podbrezi.cz/sluzby/hostinec-skalka/" }

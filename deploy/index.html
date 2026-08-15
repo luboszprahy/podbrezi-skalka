@@ -29,6 +29,7 @@
     <ul class="nav-odkazy" id="nav-odkazy">
       <li><a href="#o-obci">O obci</a></li>
       <li><a href="#skalka">Skalka</a></li>
+      <li><a href="zamek-skalka.html">Zámek</a></li>
       <li><a href="#mapa">Mapa</a></li>
       <li><a href="#historie">Historie</a></li>
       <li><a href="#priroda">Příroda</a></li>
@@ -40,12 +41,8 @@
 
 <main id="obsah">
 
-  <section class="hero">
-    <div class="hero-krajina" aria-hidden="true">
-      <div class="vrstva v1"></div><div class="vrstva v2"></div><div class="vrstva v3"></div>
-      <div class="zamecek"></div>
-      <div class="brizy"><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
+  <section class="hero hero-uvod">
+    <div class="hero-foto" aria-hidden="true"></div>
     <div class="hero-obsah">
       <p class="nadhlavi">Podorlicko · Královéhradecký kraj</p>
       <h1>Podbřezí<span>a barokní Skalka</span></h1>
@@ -54,7 +51,7 @@
         a přes 270 domů, které tvoří dnešní Podbřezí.</p>
       <div class="hero-akce">
         <a class="tlacitko primarni" href="#mapa">Otevřít mapu obce</a>
-        <a class="tlacitko" href="#skalka">Co vidět na Skalce</a>
+        <a class="tlacitko" href="zamek-skalka.html">Historie zámku Skalka</a>
       </div>
       <dl class="hero-cisla">
         <div><dt>první zmínka</dt><dd>1388</dd></div>
@@ -62,6 +59,7 @@
         <div><dt>nadm. výška</dt><dd>323 m</dd></div>
         <div><dt>rozloha</dt><dd>7,87 km²</dd></div>
       </dl>
+      <p class="hero-foto-popisek">Foto: Luboš Felcman</p>
     </div>
   </section>
 
@@ -97,6 +95,7 @@
         </div>
       </aside>
     </div>
+    <div class="galerie" id="galerie-obec"></div>
   </section>
 
   <section class="sekce tmava" id="skalka">
@@ -108,6 +107,16 @@
         lesní židovský hřbitov a přírodní rezervace.</p>
     </div>
     <div class="dlazdice" id="skalka-dlazdice"></div>
+    <a class="pruh-odkaz" href="zamek-skalka.html">
+      <span class="pruh-ikona" aria-hidden="true">🏰</span>
+      <span>
+        <b>Zámek Skalka má vlastní kapitolu</b>
+        Podrobná časová osa od tvrze roku 1360 po dnešní obnovu, zámecká kaple
+        sv. Jana Nepomuckého, rod Mladotů ze Solopisk, Jiráskovo Temno
+        a pověst o dívce s psíkem.
+      </span>
+      <span class="pruh-sipka" aria-hidden="true">→</span>
+    </a>
   </section>
 
   <section class="sekce" id="mapa">
@@ -152,9 +161,11 @@
   <section class="sekce" id="historie">
     <div class="sekce-hlavicka">
       <p class="nadhlavi">04 — Čas</p>
-      <h2>Osm století v datech</h2>
+      <h2>Sedm století v datech</h2>
+      <p class="podnadpis">Dějiny obce a panství vedle sebe. Podrobná osa
+        samotného zámku je ve <a href="zamek-skalka.html#osa-zamku">vlastní kapitole</a>.</p>
     </div>
-    <ol class="osa" id="osa"></ol>
+    <ol class="osa osa-siroka" id="osa"></ol>
   </section>
 
   <section class="sekce tmava" id="priroda">
@@ -229,7 +240,8 @@
   <p><b>Podbřezí a Skalka</b> — neoficiální informační průvodce obcí.
      Oficiální web obce: <a href="https://www.podbrezi.cz/" target="_blank" rel="noopener">podbrezi.cz</a>.</p>
   <p>Mapová data © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>,
-     licence ODbL. Texty čerpají z veřejných zdrojů uvedených v sekci Zdroje.</p>
+     licence ODbL. Fotografie: Luboš Felcman.
+     Texty čerpají z veřejných zdrojů uvedených v sekci Zdroje.</p>
 </footer>
 
 <div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-nazev">
@@ -242,6 +254,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="nav.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

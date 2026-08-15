@@ -24,7 +24,7 @@ async function nacti(cesta) {
 }
 
 async function start() {
-  navigace();
+  zvyrazneniSekci();
   let data;
   try {
     data = await nacti('data/mista.json');
@@ -40,6 +40,7 @@ async function start() {
 
   postavFiltry();
   postavDlazdice();
+  postavGaleriiObce();
   postavOsu();
   postavZdroje();
   postavMapu();
@@ -63,25 +64,13 @@ function chyba(html) {
   p.hidden = false;
 }
 
-/* ── navigace ────────────────────────────────────────────── */
+/* ── zvyrazneni aktivni sekce v navigaci ─────────────────── */
 
-function navigace() {
-  const prepinac = document.querySelector('.nav-prepinac');
+function zvyrazneniSekci() {
   const odkazy = el('nav-odkazy');
-  prepinac.addEventListener('click', () => {
-    const otevreno = odkazy.classList.toggle('otevreno');
-    prepinac.setAttribute('aria-expanded', String(otevreno));
-  });
-  odkazy.addEventListener('click', (e) => {
-    if (e.target.tagName === 'A') {
-      odkazy.classList.remove('otevreno');
-      prepinac.setAttribute('aria-expanded', 'false');
-    }
-  });
-
   const sekce = [...document.querySelectorAll('main section[id]')];
-  const mapaOdkazu = new Map(
-    [...odkazy.querySelectorAll('a')].map((a) => [a.getAttribute('href').slice(1), a]));
+  const mapaOdkazu = new Map([...odkazy.querySelectorAll('a[href^="#"]')]
+    .map((a) => [a.getAttribute('href').slice(1), a]));
   const pozorovatel = new IntersectionObserver((zaznamy) => {
     zaznamy.forEach((z) => {
       const a = mapaOdkazu.get(z.target.id);
@@ -166,18 +155,43 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g,
 
 const maDataci = (m) => m.datace && m.datace !== '—';
 
+const FOTO = (soubor, sirka) => `assets/foto/${soubor}-${sirka}.jpg`;
+
 function dlazdice(m) {
   const k = stav.kategorie[m.kategorie];
+  const foto = m.fotky?.[0];
   const b = document.createElement('button');
-  b.className = 'dlazdice-polozka' + (m.hvezda ? ' hvezda' : '');
+  b.className = 'dlazdice-polozka' + (m.hvezda ? ' hvezda' : '')
+    + (foto ? ' s-fotkou' : '');
   b.type = 'button';
-  b.innerHTML = `<span class="ikona" aria-hidden="true">${k.ikona}</span>
+  b.innerHTML = `
+    ${foto ? `<img class="dlazdice-foto" src="${FOTO(foto.soubor, 400)}"
+        srcset="${FOTO(foto.soubor, 400)} 400w, ${FOTO(foto.soubor, 800)} 800w"
+        sizes="(max-width: 700px) 100vw, 320px"
+        alt="${esc(foto.popis)}" loading="lazy">` : ''}
+    <span class="ikona" aria-hidden="true">${k.ikona}</span>
     <h3>${esc(m.nazev)}</h3>
     ${maDataci(m) ? `<span class="datace">${esc(m.datace)}</span>` : ''}
     <p class="perex">${esc(m.perex)}</p>
     <span class="vic">Zobrazit detail →</span>`;
   b.addEventListener('click', () => otevriDetail(m.id));
   return b;
+}
+
+function postavGaleriiObce() {
+  const box = el('galerie-obec');
+  (stav.data.galerie_obec || []).forEach((f) => {
+    const fig = document.createElement('figure');
+    fig.innerHTML = `
+      <a href="${FOTO(f.soubor, 1200)}" target="_blank" rel="noopener">
+        <img src="${FOTO(f.soubor, 400)}"
+             srcset="${FOTO(f.soubor, 400)} 400w, ${FOTO(f.soubor, 800)} 800w"
+             sizes="(max-width: 700px) 100vw, 280px"
+             alt="${esc(f.popis)}" loading="lazy">
+      </a>
+      <figcaption>${esc(f.popis)}</figcaption>`;
+    box.appendChild(fig);
+  });
 }
 
 function postavDlazdice() {
@@ -189,50 +203,94 @@ function postavDlazdice() {
 }
 
 const OSA = [
+  ['doba bronzová', 'Hradiště na Chlumu',
+   'Na vrchu Chlum jihozápadně od obce stojí opevněné hradiště. Na svahu směrem '
+   + 'k Semechnicím je pohřebiště lidu lužické kultury s popelnicovými hroby. '
+   + 'Obec řadí keltské osídlení Chlumu mezi své nejstarší stopy.'],
   ['1360', 'První zmínka o tvrzi Skalka',
-   'Tvrz na skalnatém ostrohu drží Ješek a Půta ze Skalky. Panství žije ze zemědělství.'],
+   'Tvrz na skalnatém ostrohu nad Zlatým potokem drží Ješek a Půta ze Skalky. '
+   + 'Význam panství spočívá v zemědělském hospodářství.'],
   ['1388', 'První písemná zmínka o Podbřezí',
-   'Osada pod břízami porostlým návrším naproti tvrzi.'],
-  ['kolem 1700', 'Založen židovský hřbitov',
-   'Mladotové ze Solopisk darují místní židovské komunitě pozemek v lese nad potokem.'],
+   'Osada byla založena téměř současně se stavbou tvrze, pod protějším návrším '
+   + 'porostlým břízami. Odtud pochází jméno, které je v republice ojedinělé.'],
+  ['1567', 'Skalka zpět Ostrovským',
+   'Po řadě střídajících se držitelů připadá panství opět Ostrovským ze Skalky. '
+   + 'Vilém Ostrovský nechává tvrz přestavět na renesanční sídlo.'],
   ['1646', 'Skalku získávají Mladotové',
-   'Rod Ostrovských vymírá po meči, panství přechází sňatkem na Jana Mladotu ze Solopisk.'],
-  ['1736–1739', 'Barokní přestavba zámku',
-   'Vzniká dnešní raně rokoková podoba; zámecká kaple zabírá téměř pětinu objemu budovy.'],
+   'Rod Ostrovských vymírá po meči, panství přechází sňatkem na Jana Mladotu '
+   + 'ze Solopisk. Ti drží Skalku dalších více než sto padesát let.'],
+  ['1723–1729', 'Léta, do nichž Jirásek zasadil Temno',
+   'Od korunovace Karla VI. českým králem po svatořečení Jana Nepomuckého. '
+   + 'Úvod románu se odehrává na skaleckém panství.'],
+  ['1725', 'Založen židovský hřbitov',
+   'Vrchnost vyčleňuje v lese nad potokem místo pro židovské obyvatele Skalky. '
+   + 'Jako první je 21. listopadu pochován Lipman. Část pramenů klade vznik '
+   + 'hřbitova volněji „kolem roku 1700“ jako dar Mladotů.'],
+  ['1736–1739', 'Raně rokoková přestavba zámku',
+   'Vzniká dnešní podoba zámku. Kaple sv. Jana Nepomuckého zabírá téměř pětinu '
+   + 'objemu budovy, fasáda dostává kontrastní bílo-červené řešení.'],
   ['1800', 'Colloredo-Mansfeldové',
-   'Zámek kupuje František Gundakar Colloredo-Mansfeld.'],
+   'Zámek kupuje František Gundakar kníže Colloredo-Mansfeld. Skalka přestává být '
+   + 'šlechtickým sídlem a slouží jako obydlí správce panství.'],
   ['1812', 'Postavena synagoga',
-   'Dům čp. 56 pod zámkem; bohoslužby se v něm konají do roku 1888.'],
-  ['1863', 'Zaniká židovská škola',
-   'Po uvolnění poměrů roku 1848 židovské rodiny z Podbřezí odcházejí.'],
+   'Dům čp. 56 pod zámkem. Bohoslužby se v něm konají do roku 1888, poté je budova '
+   + 'prodána a přestavěna na chudobinec.'],
+  ['1848', 'Konec poddanství',
+   'Uvolnění poměrů vede k postupnému odchodu židovských rodin ze Skalky. '
+   + 'Roku 1863 zaniká pro nedostatek dětí židovská škola.'],
   ['1869', 'Nejvyšší počet obyvatel',
-   'V obci žije 1 148 lidí — dnes je to zhruba polovina.'],
+   'V obci žije 1 148 lidí. Následuje dlouhý úbytek — dnes je to zhruba polovina.'],
+  ['80. léta 19. stol.', 'Velké povodně na Zlatém potoce',
+   'Rozvodněný potok opakovaně silně poškozuje kamennou zeď židovského hřbitova. '
+   + 'Zeď je pokaždé znovu opravena.'],
   ['1896–1897', 'Postavena škola',
-   'Budova slouží dodnes; v letech 2010–2019 prošla rekonstrukcí.'],
+   'Budova slouží dodnes. Roku 1997 se u příležitosti stého výročí koná úspěšné '
+   + 'setkání rodáků.'],
   ['1906', 'Poslední pohřeb na židovském hřbitově',
-   'Samuel Kisch; jeho pyramidový náhrobek je vztyčen o rok později.'],
+   'Samuel Kisch; jeho pyramidový náhrobek je podle židovských pravidel vztyčen '
+   + 'o rok později. Židovské osídlení Skalky tím zaniká.'],
+  ['1908', 'Alois Jirásek na Skalce',
+   'Spisovatel navštěvuje zámek a jeho okolí. Atmosféra místa se stane východiskem '
+   + 'románu Temno, který vychází knižně roku 1915.'],
+  ['1911', 'Zbořena márnice',
+   'Při opravě židovského hřbitova je odstraněna polorozpadlá márnice, která '
+   + 'sloužila jako vstupní objekt. Roku 1925 je ve vchodu zasazena ozdobná branka.'],
+  ['1925', 'Zámek manželům Martincovým',
+   'Po pozemkové reformě přechází zámek do soukromých rukou. Roku 1948 ho přebírá '
+   + 'stát a zřizuje v něm muzejní expozici k Jiráskovu Temnu.'],
   ['1959–1963', 'Obnova zámku',
-   'Objekt získává zpět původní barevnost. Další opravy následují v 80. letech.'],
+   'Objekt získává zpět původní barevnost fasády. Další stavební obnova z prostředků '
+   + 'památkové péče následuje v 80. letech.'],
   ['1973', 'Neratovské schodiště',
-   'Do zámecké zahrady je přeneseno barokní schodiště z kostela v Neratově.'],
+   'Do zámecké zahrady je přeneseno barokní schodiště z kostela Nanebevzetí Panny '
+   + 'Marie v Neratově. Spor o ně později rozhodne Nejvyšší soud.'],
   ['1984', 'Vyhlášena rezervace Skalecký háj',
-   '3,14 ha listnatého lesa na vápnitých opukách nad Dědinou, chráněno od 5. července.'],
+   '3,14 ha listnatého lesa na vápnitých opukách nad Dědinou je od 5. července '
+   + 'chráněno jako přírodní rezervace.'],
   ['1988', 'Židovský hřbitov kulturní památkou',
-   'V 90. letech následuje obnova zdi a znovuvztyčení povalených náhrobků.'],
+   'V 90. letech následuje obnova: vyčištění od náletové zeleně, oprava obvodové '
+   + 'zdi a znovuvztyčení povalených náhrobků.'],
   ['1990. léta', 'Restituce a prodej zámku',
-   'Zámek je vrácen dědicům a prodán soukromé firmě, která ho postupně opravuje.'],
+   'Zámek je vrácen dědicům Emílie Martincové a prodán firmě Proteco, která ho '
+   + 'postupně opravuje včetně kaple, myslivny a parku.'],
+  ['1998', 'Blesková povodeň',
+   'Zlatý potok znovu poškozuje zeď židovského hřbitova. Historickou fotografii '
+   + 'poničené zdi otiskuje panel naučné stezky.'],
   ['2000', 'Znak a vlajka obce',
-   'Kmen břízy se dvěma jehnědami; uděleno 26. května 2000.'],
+   'Kmen břízy s kořeny, dvě zlaté jehnědy za střediskové vesnice a zelené listy '
+   + 'za osady. Uděleno 26. května 2000.'],
   ['2006', 'Vesnice roku Královéhradeckého kraje',
    'Ocenění za práci s mládeží a péči o zeleň.'],
+  ['2010–2019', 'Rekonstrukce školy',
+   'Škola prochází důkladnou obnovou a vzniká v ní moderní mateřská škola '
+   + 's Montessori pedagogikou.'],
 ];
 
 function postavOsu() {
+  // OSA je psaná chronologicky, pořadí se nemění — popisky jako „doba bronzová“
+  // nebo „80. léta 19. stol.“ se z letopočtu seřadit nedají.
   const ol = el('osa');
-  // řazení podle prvního čtyřčíslí v označení období
-  const serazeno = [...OSA].sort((a, b) =>
-    parseInt(a[0].match(/\d{4}/)?.[0] ?? '0', 10) - parseInt(b[0].match(/\d{4}/)?.[0] ?? '0', 10));
-  serazeno.forEach(([rok, nadpis, text]) => {
+  OSA.forEach(([rok, nadpis, text]) => {
     const li = document.createElement('li');
     li.innerHTML = `<span class="rok">${esc(rok)}</span>
       <h3>${esc(nadpis)}</h3><p>${esc(text)}</p>`;
@@ -417,8 +475,11 @@ function postavZnacky() {
       alt: m.nazev,
       riseOnHover: true,
     });
-    z.bindPopup(`<b>${esc(m.nazev)}</b><br>${esc(m.perex)}<br>
-      <a href="#" data-detail="${esc(m.id)}">Zobrazit detail →</a>`);
+    z.bindPopup(`${m.fotky?.length
+        ? `<img class="popup-foto" src="${FOTO(m.fotky[0].soubor, 400)}"
+             alt="${esc(m.fotky[0].popis)}" loading="lazy">` : ''}
+      <b>${esc(m.nazev)}</b><br>${esc(m.perex)}<br>
+      <a href="#" data-detail="${esc(m.id)}">Zobrazit detail →</a>`, POPUP);
     z.on('click', () => vyber(m.id, false));
     stav.znacky.set(m.id, z);
     z.addTo(vrstvaZnacek);
@@ -486,23 +547,35 @@ function otevriDetail(id) {
     <p class="d-datace">${[maDataci(m) ? esc(m.datace) : null, m.cp ? `čp. ${esc(m.cp)}` : null,
         esc(m.osada)].filter(Boolean).join(' · ')}</p>
     <p class="d-pristupnost">${esc(m.pristupnost)}</p>
+    ${m.fotky?.length ? `<div class="galerie galerie-detail">${m.fotky.map((f) => `
+      <figure>
+        <a href="${FOTO(f.soubor, 1200)}" target="_blank" rel="noopener">
+          <img src="${FOTO(f.soubor, 800)}" alt="${esc(f.popis)}" loading="lazy">
+        </a>
+        <figcaption>${esc(f.popis)}</figcaption>
+      </figure>`).join('')}
+      <p class="poznamka">Foto: ${esc(stav.data.foto_autor)}</p></div>` : ''}
     <div class="d-popis">${m.popis.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
     ${m.fakta?.length ? `<ul class="d-fakta">${m.fakta
         .map(([a, b]) => `<li><dfn>${esc(a)}</dfn><span>${esc(b)}</span></li>`).join('')}</ul>` : ''}
     <div class="d-akce">
+      ${m.detail_stranka ? `<a class="tlacitko primarni" href="${esc(m.detail_stranka)}">Celá kapitola →</a>` : ''}
       <a class="tlacitko" href="#mapa" data-zamer="${esc(m.id)}">Ukázat na mapě</a>
       <a class="tlacitko" target="_blank" rel="noopener"
          href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}">Navigovat</a>
     </div>
     <div class="d-zdroje">
       <h3>Zdroje</h3>
-      <ul>${m.zdroje.map((z) =>
-        `<li><a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.nazev)}</a></li>`).join('')}</ul>
+      <ul>${m.zdroje.map((z) => (z.url
+        ? `<li><a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.nazev)}</a></li>`
+        : `<li>${esc(z.nazev)}</li>`)).join('')}</ul>
     </div>`;
 
   el('detail').hidden = false;
   document.body.style.overflow = 'hidden';
-  el('detail').querySelector('.detail-zavrit').focus();
+  // panel se recykluje, jinak by zůstal odrolovaný po předchozím místě
+  el('detail').querySelector('.detail-panel').scrollTop = 0;
+  el('detail').querySelector('.detail-zavrit').focus({ preventScroll: true });
 
   el('detail-telo').querySelector('[data-zamer]')?.addEventListener('click', () => {
     zavriDetail();

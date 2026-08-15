@@ -17,9 +17,10 @@ function cti(rel) {
 
 console.log('\n== Soubory ==');
 const html = cti('index.html');
+const zamek = cti('zamek-skalka.html');
 const css = cti('styles.css');
 const js = cti('app.js');
-['index.html', 'styles.css', 'app.js'].forEach((f) =>
+['index.html', 'zamek-skalka.html', 'styles.css', 'app.js', 'nav.js'].forEach((f) =>
   zkus(fs.existsSync(path.join(DEPLOY, f)), `${f} existuje`));
 
 console.log('\n== Data ==');
@@ -74,12 +75,58 @@ if (mista) {
   }
 }
 
+console.log('\n== Fotografie ==');
+if (mista) {
+  const odkazovane = [
+    ...mista.mista.flatMap((m) => (m.fotky || []).map((f) => f.soubor)),
+    ...(mista.galerie_obec || []).map((f) => f.soubor),
+  ];
+  const unikatni = [...new Set(odkazovane)];
+  zkus(unikatni.length >= 12, `fotek zapojených do obsahu ≥ 12 (je ${unikatni.length})`);
+  const chybejici = [];
+  unikatni.forEach((s) => [400, 800, 1200].forEach((w) => {
+    if (!fs.existsSync(path.join(DEPLOY, 'assets', 'foto', `${s}-${w}.jpg`))) {
+      chybejici.push(`${s}-${w}`);
+    }
+  }));
+  zkus(chybejici.length === 0, `všechny varianty fotek existují (chybí: ${chybejici.join(', ') || 'nic'})`);
+  zkus(fs.existsSync(path.join(DEPLOY, 'assets', 'foto', 'zamek-skalka-1-2000.jpg')),
+    'široká varianta úvodní fotky existuje');
+  zkus(Boolean(mista.foto_autor), `uveden autor fotografií (${mista.foto_autor || '—'})`);
+  const bezPopisu = odkazovane.length - [
+    ...mista.mista.flatMap((m) => (m.fotky || []).filter((f) => f.popis)),
+    ...(mista.galerie_obec || []).filter((f) => f.popis),
+  ].length;
+  zkus(bezPopisu === 0, `každá fotka má popis (bez popisu: ${bezPopisu})`);
+}
+
+console.log('\n== Stránka zámku ==');
+if (zamek) {
+  const roky = [...zamek.matchAll(/<span class="rok">([^<]+)<\/span>/g)].map((x) => x[1]);
+  zkus(roky.length >= 18, `časová osa zámku má ≥ 18 položek (je ${roky.length})`);
+  ['Temno', 'Koniáš', 'Mladot', 'sv. Jana Nepomuckého', 'Machovc', 'Neratov']
+    .forEach((t) => zkus(zamek.includes(t), `stránka zmiňuje „${t}“`));
+  zkus(/<table class="tabulka">/.test(zamek), 'obsahuje přehled držitelů');
+  zkus(zamek.includes('nepřístupný'), 'uvádí, že zámek není přístupný');
+  const zdrojeZamek = (zamek.match(/<li><a href="http/g) || []).length;
+  zkus(zdrojeZamek >= 8, `uvádí ≥ 8 odkazovaných zdrojů (je ${zdrojeZamek})`);
+}
+
 console.log('\n== Kotvy navigace ==');
 if (html) {
   const idcka = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((x) => x[1]));
   const kotvy = [...html.matchAll(/href="#([^"]+)"/g)].map((x) => x[1]);
   const rozbite = kotvy.filter((k) => k && !idcka.has(k));
   zkus(rozbite.length === 0, `všechny kotvy míří na existující id (rozbité: ${rozbite.join(', ') || 'žádné'})`);
+
+  const idZamku = new Set([...(zamek || '').matchAll(/\bid="([^"]+)"/g)].map((x) => x[1]));
+  const mezistrankove = [
+    ...[...html.matchAll(/href="zamek-skalka\.html#([^"]+)"/g)].map((x) => x[1]),
+    ...[...(zamek || '').matchAll(/href="index\.html#([^"]+)"/g)].map((x) => ({ i: x[1] })),
+  ];
+  const spatne = mezistrankove
+    .filter((k) => (typeof k === 'string' ? !idZamku.has(k) : !idcka.has(k.i)));
+  zkus(spatne.length === 0, `odkazy mezi stránkami míří na existující id (${spatne.length} chybných)`);
 
   // id, na která sahá app.js, musí být v HTML
   const zJs = [...(js || '').matchAll(/\bel\('([^']+)'\)/g)].map((x) => x[1]);
