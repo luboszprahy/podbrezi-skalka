@@ -3,7 +3,9 @@
 Statický web obce Podbřezí (okres Rychnov nad Kněžnou) s interaktivním
 průvodcem po osadě Skalka.
 
-## Spuštění
+**Živá verze: <https://luboszprahy.github.io/podbrezi-skalka/>**
+
+## Spuštění lokálně
 
 ```powershell
 python -m http.server 8765 --directory deploy
@@ -16,10 +18,22 @@ zablokuje načtení mapových dat (CORS na `file://`).
 
 ## Nasazení
 
-Obsah adresáře `deploy/` stačí nahrát na jakýkoli statický hosting
-(GitHub Pages, Netlify, FTP webhostingu). Není potřeba PHP, databáze ani build.
-Web vyžaduje připojení k internetu — mapové dlaždice a knihovna Leaflet
-se načítají z CDN.
+Web běží na GitHub Pages z větve `gh-pages`, která obsahuje **obsah adresáře
+`deploy/`** v kořeni. Po jakékoli změně webu:
+
+```powershell
+git add -A
+git commit -m "popis zmeny"
+git push
+git subtree push --prefix deploy origin gh-pages
+```
+
+Poslední řádek je ten, který skutečně publikuje — samotný `git push` aktualizuje
+jen zdrojovou větev `main`. Nasazení trvá zhruba minutu.
+
+Obsah `deploy/` funguje i na jakémkoli jiném statickém hostingu (Netlify, FTP
+webhostingu). Není potřeba PHP, databáze ani build. Web vyžaduje připojení
+k internetu — mapové dlaždice a knihovna Leaflet se načítají z CDN.
 
 ## Přidání nového místa na mapu
 

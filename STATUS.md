@@ -56,3 +56,13 @@ Všech 10 kroků z `PLAN.md`. Web je funkční a otestovaný.
 - Fotografie objektů (potřeba vyřešit licence).
 - Shlukování pinů (Leaflet.markercluster) — v centru obce se překrývají.
 - Doplnění dalších míst do `mista.json` podle kroniky obce.
+
+## Publikace
+
+Web je veřejně dostupný na <https://luboszprahy.github.io/podbrezi-skalka/>
+(repozitář `luboszprahy/podbrezi-skalka`, veřejný).
+
+GitHub Pages servíruje větev `gh-pages`, do které se obsah `deploy/` dostává
+příkazem `git subtree push --prefix deploy origin gh-pages`. Postup je
+v `README.md`. Ověřeno na živé adrese: 22 pinů, 15 dlaždic, 28 zdrojů,
+dlaždice mapy se načítají, konzole bez chyb.
