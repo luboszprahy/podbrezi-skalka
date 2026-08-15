@@ -6,3 +6,6 @@ input/drive-download-*.zip
 
 # Pracovní náhledy pro výběr fotek
 runs/nahledy/
+
+# Balíček pro poslání mailem (generuje se: python src/build_zip.py)
+podbrezi-web.zip

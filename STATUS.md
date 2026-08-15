@@ -110,3 +110,40 @@ Matana a. s. Rozpory mezi prameny jsou na webu pojmenovány, ne zamlčeny.
 - Úvodní fotka měla špatný výřez (zámek mimo záběr) — upraveno `background-position`.
 - Detail místa se otevíral odrolovaný — reset `scrollTop` a `focus({preventScroll})`.
 - Menu přesunuto z `app.js` do sdíleného `nav.js` (používají ho obě stránky).
+
+---
+
+## Etapa 3 — přestavba na posílatelný web (15. 8. 2026)
+
+Cíl: příjemce rozbalí ZIP, klikne na `index.html` a web funguje. Bez serveru,
+bez Pythonu, bez ničeho spustitelného v příloze.
+
+### Co se změnilo
+- `src/build_data_js.py` zapeče `deploy/data/` do `deploy/data.js` (203 kB).
+  `app.js` už nepoužívá `fetch()` — čte `window.DATA`.
+- Leaflet 1.9.4 stažen do `deploy/assets/leaflet/` (165 kB), pryč z CDN.
+  Odpadly i `integrity`/`crossorigin`, které se z `file://` chovají nespolehlivě.
+- `deploy/ZACNETE-TADY.txt` — návod pro příjemce.
+- `src/build_zip.py` — vyrobí `podbrezi-web.zip` (7,4 MB, 70 souborů) a odmítne
+  zabalit cokoli spustitelného.
+- `Spustit web.cmd` zůstává v kořeni projektu, **ne** v `deploy/` — poštovní
+  servery blokují `.cmd` i uvnitř archivu.
+
+### Ověřeno
+Rozbalený ZIP otevřen z `file://` v headless Chrome:
+22 pinů, 22 položek seznamu, 15 dlaždic, 27 položek osy, 4 figure v galerii,
+4 canvasy mapy, Leaflet inicializován, chybová hláška skrytá, konzole bez chyb.
+Stránka zámku: 21 položek osy, 10 řádků tabulky, 3 fotky.
+Přes HTTP server beze změny funkční (12 mapových dlaždic načteno).
+
+### Nové kontroly v check_site.js
+- `data.js` musí obsahově odpovídat `deploy/data/` (negativní test ověřen —
+  po ruční změně `data.js` skript hlásí „ZASTARALÝ")
+- v `deploy/` nesmí být spustitelné soubory
+- kód nesmí obsahovat `fetch`/`XHR`
+- `index.html` nesmí načítat skripty z CDN
+- velikost `deploy/` pod 20 MB
+
+### Zbývá potvrdit uživatelem
+Dvojklik na `Spustit web.cmd` — nešlo mi ho vyzkoušet, prostředí nedovolí
+otevřít nové okno. Samotný příkaz uvnitř ověřen.

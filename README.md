@@ -13,8 +13,11 @@ python -m http.server 8765 --directory deploy
 
 Pak otevřít <http://localhost:8765/>.
 
-Web se **nesmí** otevírat dvojklikem na `deploy/index.html` — prohlížeč pak
-zablokuje načtení mapových dat (CORS na `file://`).
+Nebo jednodušeji: dvojklik na **`Spustit web.cmd`** v kořeni projektu.
+
+Web jde ale otevřít i **prostým dvojklikem na `deploy/index.html`** — data jsou
+zapečena v `data.js` a mapová knihovna je uložena lokálně, takže žádný server
+není potřeba. Server se hodí jen při vývoji.
 
 ## Nasazení
 
@@ -60,9 +63,10 @@ Povinné je `id`, `nazev`, `kategorie`, `souradnice`, `perex`, `popis`, `zdroje`
 Volitelné `cp`, `fakta`, `hvezda` (zvýrazní dlaždici i pin), `mimo_katastr`.
 Dostupné kategorie jsou v témže souboru v objektu `kategorie`.
 
-Po úpravě spustit kontrolu:
+Po úpravě **vždy** přegenerovat zapečená data a spustit kontrolu:
 
 ```powershell
+python src/build_data_js.py
 node src/check_site.js
 ```
 
@@ -73,8 +77,20 @@ Data budov, cest a adres pocházejí z OpenStreetMap. Přegenerování:
 ```powershell
 python src/fetch_osm.py       # stáhne aktuální data (Overpass API, může trvat)
 python src/build_geodata.py   # převede na GeoJSON do deploy/data/
+python src/build_data_js.py   # POVINNÉ — zapeče data do deploy/data.js
 node src/check_site.js
 ```
+
+## Poslání webu e-mailem
+
+```powershell
+python src/build_zip.py
+```
+
+Vznikne `podbrezi-web.zip` (~7,4 MB). Příjemce ho rozbalí a klikne na
+`index.html` — nic neinstaluje. V archivu není nic spustitelného, takže ho
+poštovní servery nezablokují. Návod pro příjemce je v archivu jako
+`ZACNETE-TADY.txt`.
 
 ## Licence dat
 

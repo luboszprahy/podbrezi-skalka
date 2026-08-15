@@ -75,6 +75,63 @@ if (mista) {
   }
 }
 
+console.log('\n== Zapečená data (data.js) ==');
+const dataJs = cti('data.js');
+if (dataJs) {
+  const telo = dataJs.replace(/^[\s\S]*?window\.DATA\s*=\s*/, '').replace(/;\s*$/, '');
+  let zapecene = null;
+  try { zapecene = JSON.parse(telo); ok('data.js je validní'); }
+  catch (e) { err(`data.js se nedá načíst: ${e.message}`); }
+
+  if (zapecene) {
+    const ocekavane = ['mista', 'budovy', 'cesty', 'vodni_toky', 'plochy', 'adresy', 'hranice'];
+    const chybi = ocekavane.filter((k) => !zapecene[k]);
+    zkus(chybi.length === 0, `obsahuje všechny části (chybí: ${chybi.join(', ') || 'nic'})`);
+
+    // musí se shodovat se zdrojem v data/, jinak je vygenerovaný ze staré verze
+    const nesedi = ocekavane.filter((k) => {
+      const soubor = k === 'mista' ? 'data/mista.json' : `data/${k}.geojson`;
+      const raw = fs.readFileSync(path.join(DEPLOY, soubor), 'utf8');
+      return JSON.stringify(JSON.parse(raw)) !== JSON.stringify(zapecene[k]);
+    });
+    zkus(nesedi.length === 0, nesedi.length
+      ? `data.js je ZASTARALÝ oproti data/ (${nesedi.join(', ')}) — spusť: python src/build_data_js.py`
+      : 'data.js odpovídá zdrojům v data/');
+  }
+}
+
+console.log('\n== Vhodnost pro poslání mailem ==');
+{
+  const vsechny = [];
+  (function projdi(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((p) => {
+      const cela = path.join(dir, p.name);
+      if (p.isDirectory()) projdi(cela);
+      else vsechny.push(cela);
+    });
+  })(DEPLOY);
+
+  const zakazane = ['.cmd', '.bat', '.exe', '.com', '.ps1', '.vbs', '.scr', '.msi', '.jar'];
+  const spustitelne = vsechny.filter((p) => zakazane.includes(path.extname(p).toLowerCase()));
+  zkus(spustitelne.length === 0,
+    `deploy/ neobsahuje spustitelné soubory (${spustitelne.map((p) => path.basename(p)).join(', ') || 'čisté'})`);
+
+  // komentáře pryč, jinak by test našel vlastní vysvětlivku o fetch()
+  const kod = [html, zamek, js, cti('nav.js')].filter(Boolean).join('\n')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^\s*\/\/.*$/gm, '');
+  zkus(!/\bfetch\s*\(|XMLHttpRequest/.test(kod),
+    'kód nepoužívá fetch/XHR (jinak by web nefungoval z file://)');
+  zkus(!/src="https:\/\//.test(html || ''),
+    'index.html nenačítá skripty z CDN (Leaflet je uložen lokálně)');
+  zkus(fs.existsSync(path.join(DEPLOY, 'assets', 'leaflet', 'leaflet.js')),
+    'Leaflet je součástí balíčku');
+  zkus(fs.existsSync(path.join(DEPLOY, 'ZACNETE-TADY.txt')), 'přiložen návod pro příjemce');
+
+  const mb = vsechny.reduce((s, p) => s + fs.statSync(p).size, 0) / 1024 / 1024;
+  zkus(mb < 20, `velikost deploy/ pod 20 MB (je ${mb.toFixed(1)} MB)`);
+}
+
 console.log('\n== Fotografie ==');
 if (mista) {
   const odkazovane = [

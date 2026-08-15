@@ -17,14 +17,19 @@ src/      fetch_osm.py          stažení dat z OpenStreetMap
           build_geodata.py      převod na GeoJSON vrstvy do deploy/data/
           photo_survey.py       přehled fotek (EXIF, GPS) + náhledy do runs/nahledy/
           build_photos.py       výběr fotek → zmenšeniny do deploy/assets/foto/
+          build_data_js.py      zapeče data/ do deploy/data.js (nutné po každé změně dat)
+          build_zip.py          zabalí deploy/ do podbrezi-web.zip pro e-mail
           check_site.js         kontrola konzistence webu
 deploy/   index.html            hlavní stránka obce
           zamek-skalka.html     samostatná kapitola o zámku (statická, bez JS)
           styles.css            sdílené styly obou stránek
           app.js                mapa a interakce (jen index)
           nav.js                rozbalovací menu (obě stránky)
+          data.js               GENEROVANÝ — zapečená data, web je čte odsud
           data/*.geojson        generované vrstvy — negenerovat ručně
           data/mista.json       RUČNĚ psaný obsah ověřených míst + odkazy na fotky
+          assets/leaflet/       mapová knihovna uložená lokálně, ne z CDN
+          ZACNETE-TADY.txt      návod pro příjemce zabaleného webu
           assets/foto/          zmenšeniny 400/800/1200 px (+2000 px pro úvodní)
 runs/     nahledy/              pracovní náhledy fotek — v .gitignore
 viz/                            zatím nevyužito
@@ -40,19 +45,25 @@ python src/fetch_osm.py        # aktualizace dat z OSM (jen když je potřeba)
 python src/build_geodata.py    # přegenerování GeoJSON vrstev
 python src/photo_survey.py     # náhledy nových fotek pro výběr
 python src/build_photos.py     # zmenšeniny vybraných fotek (seznam VYBER ve skriptu)
+python src/build_data_js.py    # POVINNÉ po každé změně v deploy/data/
+python src/build_zip.py        # balíček pro e-mail
 node src/check_site.js         # kontroly — musí skončit "OK"
 python -m http.server 8765 --directory deploy   # spuštění webu
 ```
 
-Web **musí** běžet přes HTTP server. Otevřený jako `file://` neprojde CORS
-a GeoJSON se nenačte (skript v takovém případě zobrazí hlášku).
+Web funguje **jak přes HTTP server, tak po otevření souboru z disku**
+(`file://`). Data nejsou donačítána přes `fetch()`, ale zapečena v `data.js`,
+a Leaflet je uložen v `assets/leaflet/`, ne z CDN. Jediná externí závislost
+jsou mapové dlaždice z OpenStreetMap — bez internetu zůstane mapa prázdná,
+zbytek webu funguje.
 
 ## Konvence
 
 - **Čeština všude** — v UI, komentářích i názvech proměnných v `app.js`
   (`vykresliSeznam`, `stav`, `vrstvaBudov`). Držet to.
-- **Bez build kroku, bez frameworku.** Jediná externí závislost je Leaflet 1.9.4
-  z CDN + dlaždice OpenStreetMap.
+- **Bez frameworku, bez bundleru.** Jediný build krok je `build_data_js.py`,
+  který zapeče data do `data.js`. Leaflet 1.9.4 leží v `assets/leaflet/`.
+  Za běhu se z internetu tahají už jen mapové dlaždice z OpenStreetMap.
 - **Žádný vymyšlený obsah.** Každé místo v `mista.json` má pole `zdroje`
   s odkazy. U domů bez veřejně doložených informací se zobrazí jen číslo
   popisné a explicitní věta, že informace nejsou k dispozici.
@@ -80,5 +91,11 @@ a GeoJSON se nenačte (skript v takovém případě zobrazí hlášku).
   jinak zmizí 39 domů v Cháborech.
 - **Leaflet potřebuje `invalidateSize()`** při změně rozměrů kontejneru mapy,
   jinak kliknutí a tooltipy míří vedle. Řeší `ResizeObserver` v `postavMapu()`.
+- **`data.js` je generovaný.** Po každé úpravě `deploy/data/` je nutné spustit
+  `python src/build_data_js.py`, jinak web ukazuje stará data. `check_site.js`
+  na nesoulad upozorní.
+- **Do `deploy/` nikdy nedávej `.cmd`, `.bat` ani jiné spustitelné soubory** —
+  poštovní servery je blokují i uvnitř ZIPu a celá příloha se nedoručí.
+  Spouštěč `Spustit web.cmd` proto leží v kořeni projektu, ne v `deploy/`.
 - Canvas renderer throttluje hover na ~32 ms — automatizované testy hoveru
   musí mezi událostmi čekat, jinak vypadají jako by tooltipy nefungovaly.
